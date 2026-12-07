@@ -72,6 +72,72 @@
   ];
 
   /**
+   * Illustrative Ahmedabad West schematic map coordinates (0..100 SVG coordinate grid).
+   * Used strictly for visual discovery navigation — not live GPS or real-time availability.
+   */
+  var MAP_NODES = [
+    { id: 'science-city', label: 'Science City', query: 'Science City', x: 34, y: 20 },
+    { id: 'thaltej', label: 'Thaltej', query: 'Thaltej', x: 46, y: 34 },
+    { id: 'sbr', label: 'Sindhu Bhavan Rd', query: 'Sindhu Bhavan Road', x: 24, y: 46 },
+    { id: 'bodakdev', label: 'Bodakdev', query: 'Bodakdev', x: 48, y: 50 },
+    { id: 'satellite', label: 'Satellite', query: 'Satellite', x: 64, y: 60 },
+    { id: 'prahlad', label: 'Prahlad Nagar', query: 'Prahlad Nagar', x: 56, y: 74 },
+    { id: 'south-bopal', label: 'South Bopal', query: 'South Bopal', x: 26, y: 72 },
+    { id: 'shela', label: 'Shela', query: 'Shela', x: 18, y: 86 }
+  ];
+
+  /**
+   * 3 sample architectural journal essays (editorial demonstration content).
+   */
+  var JOURNAL_STORIES = [
+    {
+      id: 'j-01',
+      index: '01',
+      category: 'Daylight & Orientation',
+      title: 'The Art of Natural Light',
+      readTime: 'Sample Essay · 3 min read',
+      image: 'assets/images/about-editorial-interior.jpg',
+      imageAlt: 'Sunlit double-height modern interior with limestone walls and soft morning light',
+      excerpt: 'How deep overhangs, travertine surfaces, and north-facing courtyards shape calm domestic light in warm western Indian climates.',
+      paragraphs: [
+        'In Ahmedabad, light is never passive. Across long summers and crisp winter mornings, the orientation of a residence determines whether rooms feel restorative or overheated.',
+        'Thoughtful contemporary homes temper glare with cantilevered verandahs, slatted timber screens, and matte natural stone that absorbs brightness without harsh reflection.',
+        'Note: This is a fictional editorial essay included to demonstrate how architectural storytelling pairs with property discovery.'
+      ]
+    },
+    {
+      id: 'j-02',
+      index: '02',
+      category: 'Spatial Proportion',
+      title: 'Living With Space',
+      readTime: 'Sample Essay · 4 min read',
+      image: 'assets/images/gal-06.jpg',
+      imageAlt: 'Double-height architectural dining gallery with honed stone table',
+      excerpt: 'Why measured circulation, double-height thresholds, and quiet courtyard buffers matter more than raw square footage alone.',
+      paragraphs: [
+        'Generous living is defined less by excess floor area than by how rooms transition from public gathering zones into private, quiet retreats.',
+        'A calm foyer, an uncluttered dining volume, and an operable connection to greenery create an immediate sense of poise—whether inside a city penthouse or an independent bungalow.',
+        'Note: Presented as sample architectural commentary for portfolio demonstration purposes.'
+      ]
+    },
+    {
+      id: 'j-03',
+      index: '03',
+      category: 'Contemporary Materiality',
+      title: 'The New Language of Urban Homes',
+      readTime: 'Sample Essay · 3 min read',
+      image: 'assets/images/prop-02.jpg',
+      imageAlt: 'Modern penthouse sky terrace overlooking sunset city skyline',
+      excerpt: 'From planted high-rise balconies to acoustic timber ceilings, West Ahmedabad residences are evolving toward tactile restraint.',
+      paragraphs: [
+        'Across Thaltej, Bodakdev, and Satellite, contemporary residential design increasingly favours honest materials—honed limestone, brushed bronze, lime plaster, and seasoned teak.',
+        'Instead of ornamental excess, clarity of line and connection to sky decks or pocket gardens allow architecture to age gracefully over decades.',
+        'Note: Fictional editorial perspective created for the Haven Estates 2.0 showcase.'
+      ]
+    }
+  ];
+
+  /**
    * 12 unique fictional Ahmedabad demonstration properties.
    * Each listing uses a distinct primary photograph (prop-01.jpg .. prop-12.jpg)
    * and a curated 4-image architectural gallery.
@@ -1067,92 +1133,110 @@
   }
 
   /**
-   * Shared property card HTML generator used across Featured, All Properties, and Similar Properties.
+   * Redesigned 2.0 Architectural Catalogue Card with alternating proportions.
    */
   function renderPropertyCard(property, options) {
     var opts = options || {};
     var detailBase = opts.detailBase || 'property.html';
+    var idx = typeof opts.index === 'number' ? opts.index : 0;
+    var ratioClass = (idx % 4 === 1 || idx % 4 === 2) ? 'property-item--tall' : 'property-item--wide';
     var saved = isFavourite(property.id);
     var compared = isCompared(property.id);
     var detailUrl = detailBase + '?id=' + encodeURIComponent(property.id);
     var priceText = property.priceDisplay || formatINR(property.price, property.listingType);
-    var bedsText = property.bedrooms > 0 ? property.bedrooms + ' Beds' : (property.bedroomsLabel || 'Commercial');
+    var bedsText = property.bedrooms > 0 ? property.bedrooms + ' Bed' : (property.bedroomsLabel || 'Commercial');
 
     return (
-      '<article class="property-card" data-property-id="' + escapeHtml(property.id) + '">' +
+      '<article class="property-card ' + ratioClass + '" data-property-id="' + escapeHtml(property.id) + '">' +
         '<div class="property-card__media">' +
-          '<a href="' + detailUrl + '" class="property-card__image-link" aria-label="View details for ' + escapeHtml(property.title) + '">' +
+          '<a href="' + detailUrl + '" class="property-card__image-link" aria-label="View architectural dossier for ' + escapeHtml(property.title) + '">' +
             '<img src="' + escapeHtml(property.image) + '" alt="' + escapeHtml(property.imageAlt) + '" loading="lazy" decoding="async" width="600" height="400">' +
           '</a>' +
           '<div class="property-card__badges">' +
             '<span class="badge badge--' + property.listingType.toLowerCase() + '">' + escapeHtml(property.listingType) + '</span>' +
-            (property.featured ? '<span class="badge badge--featured">Featured</span>' : '') +
+            (property.featured ? '<span class="badge badge--featured">Curated</span>' : '') +
           '</div>' +
-          '<button type="button" class="fav-btn' + (saved ? ' is-active' : '') + '" ' +
-            'data-fav-id="' + escapeHtml(property.id) + '" ' +
-            'aria-pressed="' + (saved ? 'true' : 'false') + '" ' +
-            'aria-label="' + (saved ? 'Remove ' : 'Save ') + escapeHtml(property.title) + ' from favourites">' +
-            '<svg class="icon-heart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
-              '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
-            '</svg>' +
-          '</button>' +
-        '</div>' +
-        '<div class="property-card__body">' +
-          '<div class="property-card__meta-top">' +
-            '<span class="property-card__type">' + escapeHtml(property.propertyType) + '</span>' +
-            '<span class="property-card__demo-tag">Sample Listing</span>' +
-          '</div>' +
-          '<div class="property-card__price">' + escapeHtml(priceText) + '</div>' +
-          '<h3 class="property-card__title">' +
-            '<a href="' + detailUrl + '">' + escapeHtml(property.title) + '</a>' +
-          '</h3>' +
-          '<p class="property-card__location">' +
-            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-              '<path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>' +
-              '<circle cx="12" cy="9.5" r="2.5"/>' +
-            '</svg>' +
-            '<span>' + escapeHtml(property.location) + '</span>' +
-          '</p>' +
-          '<ul class="property-card__specs" aria-label="Property specifications">' +
-            '<li>' +
-              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
-                '<path d="M3 7v11m18-6v6M3 14h18M6 14v-3a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/>' +
+          '<div class="property-card__floating-actions">' +
+            '<button type="button" class="icon-ctrl fav-btn' + (saved ? ' is-active' : '') + '" ' +
+              'data-fav-id="' + escapeHtml(property.id) + '" ' +
+              'aria-pressed="' + (saved ? 'true' : 'false') + '" ' +
+              'aria-label="' + (saved ? 'Remove ' : 'Save ') + escapeHtml(property.title) + ' from favourites">' +
+              '<svg class="icon-heart" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+                '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
               '</svg>' +
-              '<span>' + escapeHtml(bedsText) + '</span>' +
-            '</li>' +
-            '<li>' +
-              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
-                '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zm3 0V7a2 2 0 0 1 2-2h1"/>' +
-              '</svg>' +
-              '<span>' + escapeHtml(String(property.bathrooms)) + ' Baths</span>' +
-            '</li>' +
-            '<li>' +
-              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
-                '<rect x="4" y="4" width="16" height="16" rx="1"/>' +
-                '<path d="M4 9h16M9 4v16"/>' +
-              '</svg>' +
-              '<span>' + escapeHtml(property.areaSqFt.toLocaleString('en-IN')) + ' sq ft</span>' +
-            '</li>' +
-          '</ul>' +
-          '<div class="property-card__footer">' +
-            '<a href="' + detailUrl + '" class="btn btn--outline">' +
-              '<span>View Property</span>' +
-              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-                '<path d="M5 12h14m-6-6 6 6-6 6"/>' +
-              '</svg>' +
-            '</a>' +
-            '<button type="button" class="btn btn--compare' + (compared ? ' is-active' : '') + '" ' +
+            '</button>' +
+            '<button type="button" class="icon-ctrl compare-icon-btn' + (compared ? ' is-active' : '') + '" ' +
               'data-compare-id="' + escapeHtml(property.id) + '" ' +
               'aria-pressed="' + (compared ? 'true' : 'false') + '" ' +
-              'aria-label="' + (compared ? 'Remove ' : 'Add ') + escapeHtml(property.title) + ' to comparison">' +
-              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+              'aria-label="' + (compared ? 'Remove ' : 'Add ') + escapeHtml(property.title) + ' to comparison" ' +
+              'title="' + (compared ? 'Remove from compare' : 'Compare property') + '">' +
+              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
                 '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' +
               '</svg>' +
-              '<span>' + (compared ? 'Compared' : 'Compare') + '</span>' +
+              '<span class="sr-only">' + (compared ? 'Compared' : 'Compare') + '</span>' +
             '</button>' +
           '</div>' +
         '</div>' +
+        '<div class="property-card__body">' +
+          '<div class="property-card__head-row">' +
+            '<span class="property-card__type">' + escapeHtml(property.propertyType) + ' · Demo</span>' +
+            '<div class="property-card__price">' + escapeHtml(priceText) + '</div>' +
+          '</div>' +
+          '<h3 class="property-card__title">' +
+            '<a href="' + detailUrl + '">' + escapeHtml(property.title) + '</a>' +
+          '</h3>' +
+          '<p class="property-card__location">' + escapeHtml(property.location) + '</p>' +
+          '<div class="property-card__foot-row">' +
+            '<span class="property-card__specs-inline">' +
+              escapeHtml(bedsText) + ' · ' +
+              escapeHtml(String(property.bathrooms)) + ' Bath · ' +
+              escapeHtml(property.areaSqFt.toLocaleString('en-IN')) + ' sq ft' +
+            '</span>' +
+            '<a href="' + detailUrl + '" class="property-card__dossier-link">' +
+              '<span>View Dossier</span>' +
+              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+                '<path d="M5 12h14m-6-6 6 6-6 6"/>' +
+              '</svg>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
       '</article>'
+    );
+  }
+
+  /**
+   * Generates a clean architectural schematic floor plan SVG placeholder tailored by property type.
+   */
+  function renderFloorPlanSvg(property) {
+    var isCommercial = property.propertyType === 'Commercial';
+    var zone1 = isCommercial ? 'RECEPTION GALLERY' : 'LIVING PAVILION';
+    var zone2 = isCommercial ? 'BOARDROOM 12-SEAT' : 'DINING & KITCHEN';
+    var zone3 = isCommercial ? 'DIRECTOR CABINS (04)' : (property.bedrooms >= 4 ? 'PRIMARY & FAMILY SUITES' : 'BEDROOM SUITES');
+    var zone4 = isCommercial ? 'OPEN STUDIO BAY' : 'COURTYARD / VERANDAH';
+
+    return (
+      '<svg class="floorplan-svg" viewBox="0 0 680 340" role="img" aria-label="Illustrative conceptual floor plan schematic for ' + escapeHtml(property.title) + '">' +
+        '<rect x="1" y="1" width="678" height="338" fill="#FAF9F4" stroke="#15191D" stroke-width="1.2"/>' +
+        '<g stroke="#D9D4CA" stroke-width="0.6" stroke-dasharray="3 3">' +
+          '<line x1="170" y1="24" x2="170" y2="316"/><line x1="340" y1="24" x2="340" y2="316"/><line x1="510" y1="24" x2="510" y2="316"/>' +
+          '<line x1="24" y1="115" x2="656" y2="115"/><line x1="24" y1="225" x2="656" y2="225"/>' +
+        '</g>' +
+        '<rect x="34" y="34" width="612" height="272" fill="none" stroke="#15191D" stroke-width="2.2"/>' +
+        '<line x1="248" y1="34" x2="248" y2="205" stroke="#15191D" stroke-width="1.6"/>' +
+        '<line x1="454" y1="34" x2="454" y2="306" stroke="#15191D" stroke-width="1.6"/>' +
+        '<line x1="34" y1="205" x2="454" y2="205" stroke="#15191D" stroke-width="1.6"/>' +
+        '<rect x="468" y="48" width="164" height="244" fill="#E8E5DD" stroke="#C18A58" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+        '<text x="141" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#15191D" letter-spacing="1">' + zone1 + '</text>' +
+        '<text x="351" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#15191D" letter-spacing="1">' + zone2 + '</text>' +
+        '<text x="244" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#15191D" letter-spacing="1">' + zone3 + '</text>' +
+        '<text x="550" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#252D33" letter-spacing="1">' + zone4 + '</text>' +
+        '<text x="550" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#8A918F">' + escapeHtml(property.areaSqFt.toLocaleString('en-IN')) + ' SQ FT CONCEPT</text>' +
+        '<g transform="translate(612,56)">' +
+          '<circle cx="0" cy="0" r="14" fill="none" stroke="#15191D" stroke-width="1"/>' +
+          '<path d="M0 -10 L4 5 L0 2 L-4 5 Z" fill="#C18A58"/>' +
+          '<text x="0" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#15191D">N</text>' +
+        '</g>' +
+      '</svg>'
     );
   }
 
@@ -1160,6 +1244,8 @@
   global.HavenData = {
     properties: HAVEN_PROPERTIES,
     neighbourhoods: NEIGHBOURHOODS,
+    mapNodes: MAP_NODES,
+    journalStories: JOURNAL_STORIES,
     DEMO_WHATSAPP_NUMBER: DEMO_WHATSAPP_NUMBER,
     SITE_BASE_URL: SITE_BASE_URL,
     MAX_COMPARE: MAX_COMPARE,
@@ -1177,6 +1263,7 @@
     removeFromCompare: removeFromCompare,
     clearCompare: clearCompare,
     renderPropertyCard: renderPropertyCard,
+    renderFloorPlanSvg: renderFloorPlanSvg,
     escapeHtml: escapeHtml
   };
 })(window);

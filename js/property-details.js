@@ -98,14 +98,14 @@
   }
 
   function renderNotFound(root) {
-    document.title = 'Property Not Found | HAVEN ESTATES';
+    document.title = 'Property Not Found | HAVEN / ESTATES';
     root.innerHTML =
-      '<section class="section">' +
+      '<section class="band band--soft">' +
         '<div class="container">' +
           '<div class="empty-state">' +
             '<h3>Requested property listing was not found</h3>' +
-            '<p>The listing identifier in the URL does not match any of our 12 demonstration properties. Return to the full catalogue to explore available sample homes and spaces.</p>' +
-            '<a href="index.html#properties" class="btn btn--primary">Return to All Properties</a>' +
+            '<p>The listing identifier in the URL does not match any of our 12 demonstration properties. Return to the spatial explorer to browse sample homes and spaces.</p>' +
+            '<a href="index.html#discover" class="btn btn--primary">Return to Discovery</a>' +
           '</div>' +
         '</div>' +
       '</section>';
@@ -401,72 +401,25 @@
     var similar = getSimilarProperties(property);
 
     root.innerHTML =
-      '<div class="detail-topbar">' +
-        '<div class="container detail-topbar__row">' +
+      '<div class="dossier-topbar">' +
+        '<div class="container dossier-topbar__row">' +
           '<nav class="breadcrumb" aria-label="Breadcrumb">' +
             '<a href="index.html#home">Home</a>' +
             '<span aria-hidden="true">/</span>' +
-            '<a href="index.html#properties">Properties</a>' +
+            '<a href="index.html#discover">Discover</a>' +
             '<span aria-hidden="true">/</span>' +
-            '<span aria-current="page">' + escapeHtml(property.title) + '</span>' +
+            '<span aria-current="page">' + escapeHtml(property.id.toUpperCase()) + ' · ' + escapeHtml(property.title) + '</span>' +
           '</nav>' +
-          '<a href="index.html#properties" class="btn btn--outline btn--sm">' +
+          '<a href="index.html#discover" class="btn btn--outline btn--sm">' +
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
               '<path d="M19 12H5m6 6-6-6 6-6"/>' +
             '</svg>' +
-            '<span>Back to All Properties</span>' +
+            '<span>Back to Discovery</span>' +
           '</a>' +
         '</div>' +
       '</div>' +
 
-      '<section class="detail-header">' +
-        '<div class="container">' +
-          '<div class="detail-header__grid">' +
-            '<div>' +
-              '<div class="detail-header__badges">' +
-                '<span class="badge badge--' + property.listingType.toLowerCase() + '">' + escapeHtml(property.listingType) + '</span>' +
-                '<span class="badge badge--rent">' + escapeHtml(property.propertyType) + '</span>' +
-                (property.featured ? '<span class="badge badge--featured">Featured</span>' : '') +
-              '</div>' +
-              '<h1 class="detail-header__title">' + escapeHtml(property.title) + '</h1>' +
-              '<p class="detail-header__location">' +
-                '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-                  '<path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>' +
-                  '<circle cx="12" cy="9.5" r="2.5"/>' +
-                '</svg>' +
-                '<span>' + escapeHtml(property.location) + '</span>' +
-              '</p>' +
-            '</div>' +
-
-            '<div class="detail-header__right">' +
-              '<div class="detail-header__price">' + escapeHtml(priceText) + '</div>' +
-              '<div class="detail-header__actions">' +
-                '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" id="detail-whatsapp-btn">' +
-                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
-                    '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
-                  '</svg>' +
-                  '<span>WhatsApp Enquiry</span>' +
-                '</a>' +
-                '<button type="button" class="btn btn--outline btn--sm" id="detail-fav-btn" data-fav-id="' + escapeHtml(property.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' +
-                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-                    '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>' +
-                  '</svg>' +
-                  '<span>' + (saved ? 'Saved to Favourites' : 'Save Property') + '</span>' +
-                '</button>' +
-                '<button type="button" class="btn btn--compare btn--sm' + (compared ? ' is-active' : '') + '" id="detail-compare-btn" data-compare-id="' + escapeHtml(property.id) + '" aria-pressed="' + (compared ? 'true' : 'false') + '">' +
-                  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-                    '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' +
-                  '</svg>' +
-                  '<span>' + (compared ? 'Added to Compare' : 'Compare') + '</span>' +
-                '</button>' +
-                '<button type="button" class="btn btn--outline btn--sm" id="copy-link-btn">Copy Link</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-      '</section>' +
-
-      '<section aria-label="Property gallery">' +
+      '<section class="dossier-gallery-band" aria-label="Property architectural photography">' +
         '<div class="container">' +
           '<div class="detail-gallery">' +
             '<div class="detail-gallery__main">' +
@@ -495,14 +448,52 @@
         '</div>' +
       '</section>' +
 
+      '<section class="detail-header">' +
+        '<div class="container">' +
+          '<div class="detail-header__grid">' +
+            '<div>' +
+              '<div class="detail-header__badges">' +
+                '<span class="badge badge--' + property.listingType.toLowerCase() + '">' + escapeHtml(property.listingType) + '</span>' +
+                '<span class="badge badge--rent">' + escapeHtml(property.propertyType) + '</span>' +
+                (property.featured ? '<span class="badge badge--featured">Curated</span>' : '') +
+              '</div>' +
+              '<h1 class="detail-header__title">' + escapeHtml(property.title) + '</h1>' +
+              '<p class="detail-header__location">' + escapeHtml(property.location) + ' · Dossier ' + escapeHtml(property.id.toUpperCase()) + '</p>' +
+            '</div>' +
+
+            '<div class="detail-header__right">' +
+              '<div class="detail-header__price">' + escapeHtml(priceText) + '</div>' +
+              '<div class="detail-header__actions">' +
+                '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" id="detail-whatsapp-btn">' +
+                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
+                    '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+                  '</svg>' +
+                  '<span>WhatsApp Enquiry</span>' +
+                '</a>' +
+                '<button type="button" class="btn btn--outline btn--sm" id="detail-fav-btn" data-fav-id="' + escapeHtml(property.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' +
+                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+                    '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>' +
+                  '</svg>' +
+                  '<span>' + (saved ? 'Saved to Favourites' : 'Save Property') + '</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn--outline btn--sm' + (compared ? ' is-active' : '') + '" id="detail-compare-btn" data-compare-id="' + escapeHtml(property.id) + '" aria-pressed="' + (compared ? 'true' : 'false') + '">' +
+                  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+                    '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' +
+                  '</svg>' +
+                  '<span>' + (compared ? 'Added to Compare' : 'Compare') + '</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn--outline btn--sm" id="copy-link-btn">Copy Link</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
       '<section class="container">' +
         '<div class="detail-layout">' +
           '<div class="detail-main">' +
             '<div class="form-card__demo-banner" role="note">' +
-              '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-                '<circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/>' +
-              '</svg>' +
-              '<span><strong>Demonstration Listing:</strong> Property specifications, pricing, and nearby landmarks shown below are fictional sample content for portfolio display.</span>' +
+              '<strong>Demonstration Dossier:</strong> Specifications, floor plan schematic, pricing, and neighbourhood context are fictional sample content for portfolio display.' +
             '</div>' +
 
             '<div class="detail-specs-strip" aria-label="Key property specifications">' +
@@ -520,6 +511,14 @@
                 property.description.map(function (para) {
                   return '<p>' + escapeHtml(para) + '</p>';
                 }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="detail-block">' +
+              '<h2>Illustrative Floor Plan Schematic</h2>' +
+              '<div class="floorplan-box">' +
+                dataApi.renderFloorPlanSvg(property) +
+                '<p class="floorplan-caption">Illustrative conceptual zoning schematic only — not an engineered architectural blueprint or to-scale plan.</p>' +
               '</div>' +
             '</div>' +
 
@@ -552,8 +551,8 @@
             '</div>' +
 
             '<div class="detail-block">' +
-              '<h2>Illustrative Nearby Landmarks</h2>' +
-              '<p style="font-size:0.88rem;color:var(--color-grey);margin-bottom:1rem;">Sample neighbourhood distances included for layout demonstration.</p>' +
+              '<h2>Neighbourhood Context (Illustrative)</h2>' +
+              '<p style="font-size:0.86rem;color:var(--color-muted-dark);margin-bottom:1rem;">Qualitative sample surroundings for ' + escapeHtml(property.areaTag) + ' — no exact distances claimed.</p>' +
               '<ul class="landmarks-list">' +
                 property.nearbyLandmarks.map(function (lm) {
                   return (
@@ -568,24 +567,32 @@
           '</div>' +
 
           '<aside class="detail-sidebar">' +
-            '<div class="form-card">' +
-              '<h2 style="font-family:var(--font-serif);font-size:1.45rem;color:var(--color-navy);margin-bottom:0.35rem;">Enquire About This Property</h2>' +
-              '<p style="font-size:0.88rem;color:var(--color-grey-dark);margin-bottom:1.1rem;">Frontend demonstration form — validates locally without sending data to a real agency.</p>' +
+            '<div class="desk-panel">' +
+              '<div class="desk-panel__head">' +
+                '<span class="kicker">Contextual Enquiry</span>' +
+                '<h3>Enquire About This Property</h3>' +
+                '<p>Frontend demo form — validates locally without transmitting data to an agency.</p>' +
+              '</div>' +
 
               '<div class="sidebar-quick-actions">' +
                 '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full" id="sidebar-whatsapp-btn">' +
                   '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
                     '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
                   '</svg>' +
-                  '<span>Chat on WhatsApp (Demo Number)</span>' +
+                  '<span>WhatsApp (Demo Number)</span>' +
                 '</a>' +
-                '<p class="whatsapp-demo-note">Uses placeholder demo number +91 79 4000 0000 (replaceable in js/properties.js).</p>' +
+                '<p class="whatsapp-demo-note">Placeholder +91 79 4000 0000 (replaceable in js/properties.js).</p>' +
                 (property.listingType === 'Buy'
                   ? '<a href="index.html?calcPrice=' + encodeURIComponent(String(property.price)) + '#mortgage-calculator" class="btn btn--outline btn--sm btn--full">Estimate Monthly EMI</a>'
                   : '') +
               '</div>' +
 
               '<form id="detail-enquiry-form" class="form-grid" novalidate>' +
+                '<div class="form-field form-grid--full">' +
+                  '<label for="detail-property-ref" class="form-field__label">Property Reference</label>' +
+                  '<input type="text" id="detail-property-ref" class="form-control" value="' + escapeHtml(property.id.toUpperCase() + ' · ' + property.title) + '" readonly>' +
+                '</div>' +
+
                 '<div class="form-field form-grid--full">' +
                   '<label for="detail-enquiry-type" class="form-field__label">Enquiry Type</label>' +
                   '<select id="detail-enquiry-type" class="form-control">' +
@@ -644,18 +651,20 @@
         '</div>' +
       '</section>' +
 
-      '<section class="section section--sand" aria-label="Similar properties">' +
+      '<section class="band band--stone" aria-label="Similar properties">' +
         '<div class="container">' +
-          '<div class="section-header section-header--split">' +
+          '<div class="section-head">' +
             '<div>' +
-              '<span class="eyebrow">Explore Further</span>' +
-              '<h2 class="section-title">Similar Properties in Ahmedabad</h2>' +
+              '<span class="kicker">Curated Recommendations</span>' +
+              '<h2 class="section-title">Similar Properties</h2>' +
             '</div>' +
-            '<a href="index.html#properties" class="btn btn--outline btn--sm">View All Listings</a>' +
+            '<div class="section-head__meta">' +
+              '<a href="index.html#discover" class="btn btn--outline btn--sm">View All Listings</a>' +
+            '</div>' +
           '</div>' +
           '<div class="property-grid" id="similar-grid">' +
-            similar.map(function (item) {
-              return dataApi.renderPropertyCard(item);
+            similar.map(function (item, idx) {
+              return dataApi.renderPropertyCard(item, { index: idx });
             }).join('') +
           '</div>' +
         '</div>' +
