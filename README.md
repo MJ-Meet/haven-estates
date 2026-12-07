@@ -17,9 +17,10 @@ haven-estates/
 ├── css/
 │   └── style.css                # Complete design system, responsive grids & lightbox
 ├── js/
-│   ├── properties.js            # 12 demo Ahmedabad listings, INR formatting & localStorage helpers
-│   ├── script.js                # Homepage search, filters, sorting, Load More, forms & UI state
-│   └── property-details.js      # Property detail renderer, lightbox, similar properties & enquiry form
+│   ├── properties.js            # 12 demo Ahmedabad listings, INR formatting, neighbourhoods & storage helpers
+│   ├── compare.js               # Side-by-side property comparison tray & modal (up to 3 properties)
+│   ├── script.js                # Homepage search, active chips, EMI calculator, neighbourhoods & forms
+│   └── property-details.js      # Property detail renderer, focus-trapped lightbox, WhatsApp & enquiry form
 └── assets/
     ├── icons/
     │   └── favicon.svg          # Custom architectural monogram favicon
@@ -39,24 +40,30 @@ haven-estates/
 3. **Full-Width Architectural Hero**: Editorial typography, entrance animations (respecting `prefers-reduced-motion`), dual CTAs, and trust strip.
 4. **Functional Property Search & Multi-Criteria Filtering**:
    - Location keyword search with Ahmedabad neighbourhood suggestions (`datalist`).
-   - Transaction type (`Buy` / `Rent`) with dynamic Indian Rupee budget presets (`₹30,000/mo`–`₹3,00,000/mo` for Rent; `₹50 Lac`–`₹10 Cr` for Buy).
-   - Property type (`Apartment`, `Villa`, `Independent House`, `Penthouse`, `Commercial`).
-   - Minimum & maximum budget filters.
-   - Bedroom configuration filter (`Any`, `2+`, `3+`, `4+`, `5`, `Commercial / Studio`).
-   - Quick filter pills (`All Properties`, `Buy`, `Rent`, `Saved`), live results counter (`aria-live="polite"`), `Clear Filters`, and an actionable empty state.
+   - Transaction mode tabs (`All Listings`, `Buy`, `Rent`) synced with dropdown & quick pills.
+   - Strict separation of Sale vs. Rent budgets (budget selectors disable automatically under `All Listings` so sale prices and monthly rents are never miscompared; separate `₹50 Lac`–`₹10 Cr` and `₹30,000/mo`–`₹3,00,000/mo` ranges activate for Buy and Rent).
+   - Property type (`Apartment`, `Villa`, `Independent House`, `Penthouse`, `Commercial`) and bedroom configuration filters.
+   - Removable active filter chips bar, one-click reset, live results counter (`aria-live="polite"`), and an actionable empty state showing active criteria.
 5. **Featured & Complete Catalogue**:
    - 6 Featured flagship properties + 12 unique Ahmedabad demonstration listings across Bodakdev, Thaltej, Satellite, Prahlad Nagar, South Bopal, Shela, Science City, and Sindhu Bhavan Road.
    - Zero repeated primary property images across all 12 listings.
    - Sorting (`Newest`, `Price: Low to High`, `Price: High to Low`) and `Load More Properties` pagination.
-6. **Persistent Favourites (`localStorage`)**: Save/unsave properties across Featured, All Properties, and Property Detail views, persisted under `haven_estates_favourites_v1`.
-7. **Dynamic Property Details (`property.html?id=he-01` .. `he-12`)**:
-   - Breadcrumb & `Back to All Properties` navigation.
-   - 4-photo architectural gallery with full-screen **Lightbox Modal** (Previous/Next buttons, `ArrowLeft`/`ArrowRight`, `Escape` key, backdrop click close, photo counter).
-   - Specifications strip, architectural overview, key features, amenities, illustrative nearby landmarks, property enquiry form, and 3 scored Similar Properties.
-8. **Agency Storytelling & Forms**:
-   - *Why Choose Haven Estates* (4 pillars), *About Us*, *Services* (4 interactive advisory cards), and *Testimonials* (fictional demonstration perspectives).
-   - *List Your Property* (8-field validated owner form) and *Contact & Enquiry* (5-field validated enquiry form with dynamically populated property selector).
-9. **SEO, Accessibility & Performance**: Semantic landmarks, skip-to-content link, visible `:focus-visible` outlines, lazy-loaded below-the-fold images, Open Graph tags, truthful demo JSON-LD, and dynamic footer copyright year + Back-to-Top button.
+6. **Property Comparison (Up to 3 Listings)**:
+   - Compare button on every property card and detail page synced via `localStorage` (`haven_estates_compare_v1`).
+   - Floating comparison tray + keyboard-accessible comparison modal comparing Price, Listing Type, Location, Property Type, Bedrooms, Bathrooms, Built-up Area, Furnishing, and Amenities side-by-side with one-click removal.
+7. **Ahmedabad Neighbourhood Explorer**:
+   - Six illustrative neighbourhood guides (Bodakdev, Satellite, Thaltej, Prahlad Nagar, South Bopal, Shela) with live demo listing counts and one-click filtering into the main catalogue.
+8. **Home Loan & Mortgage EMI Calculator**:
+   - Interactive Indian Rupee EMI calculator with Buy-listing presets, synchronized inputs & sliders (Property Price, Down Payment in ₹ and %, Annual Interest Rate, Loan Duration), Principal vs. Interest proportion bar, and explicit illustrative-estimate disclaimer.
+9. **Persistent Favourites (`localStorage`)**: Save/unsave properties across Featured, All Properties, and Property Detail views, persisted under `haven_estates_favourites_v1`.
+10. **Dynamic Property Details (`property.html?id=he-01` .. `he-12`)**:
+    - Breadcrumb & `Back to All Properties` navigation.
+    - 4-photo architectural gallery with full-screen **Lightbox Modal** featuring focus trapping (`Tab`/`Shift+Tab`), background `inert` state, thumbnail filmstrip, `Home`/`End`/`ArrowLeft`/`ArrowRight`/`Escape` support, and focus restoration.
+    - Prominent **WhatsApp Enquiry CTA** (using a replaceable placeholder demo number) alongside an interactive Visit Mode / Time Slot enquiry form, EMI deep link, and 3 scored Similar Properties.
+11. **Agency Storytelling & Forms**:
+    - *Why Choose Haven Estates* (4 pillars), *About Us*, *Services* (4 interactive advisory cards), and *Testimonials* (fictional demonstration perspectives).
+    - *List Your Property* (8-field validated owner form) and *Contact & Enquiry* (5-field validated enquiry form with dynamically populated property selector).
+12. **SEO, Accessibility & Performance**: Semantic landmarks, skip-to-content link, visible `:focus-visible` outlines, lazy-loaded `decoding="async"` images, canonical links, absolute Open Graph & Twitter Card metadata (`https://mj-meet.github.io/haven-estates/`), truthful demo JSON-LD, and dynamic footer copyright year + Back-to-Top button.
 
 ---
 
@@ -66,7 +73,8 @@ Because this is a **static frontend portfolio project**:
 
 - **Fictional Listings**: All 12 properties, prices, square footages, and nearby landmarks are fictional sample data and do not represent live real estate inventory.
 - **Sample Testimonials**: Client quotes in the *Thoughtful Experiences* section are illustrative demo content, not verified customer reviews.
-- **Placeholder Agency Contact Info**: The office address, phone number (`+91 79 4000 0000`), email (`hello@havenestates-demo.example`), and social links are placeholders.
+- **Placeholder Agency Contact & WhatsApp**: The office address, phone number (`+91 79 4000 0000`), WhatsApp link (`wa.me/917940000000`), email (`hello@havenestates-demo.example`), and social links are placeholders.
+- **Illustrative Neighbourhoods & Calculator**: Neighbourhood guides and the Home Loan EMI Calculator provide qualitative sample context and mathematical planning estimates—not live market valuations or bank loan offers.
 - **Client-Side Forms**: *List Your Property*, *Contact*, and *Property Enquiry* forms perform full client-side validation and render confirmation previews without transmitting data to a backend or real estate agent.
 - **Browser Storage Only**: Saved favourites are stored locally in the visitor’s browser via `localStorage` rather than a database.
 - **Photography Credit**: All local architectural and interior photographs in `assets/images/` were sourced from Unsplash for demonstration display and stored locally for offline/GitHub Pages reliability.
@@ -78,7 +86,7 @@ Because this is a **static frontend portfolio project**:
 - **Brand Palette & Fonts**: Update CSS custom properties inside `:root` at the top of `css/style.css` (`--color-navy`, `--color-warm-white`, `--color-sand`, `--color-gold`, `--font-serif`, `--font-sans`).
 - **Properties & Pricing**: Edit, add, or remove objects inside the `HAVEN_PROPERTIES` array in `js/properties.js`. Each item expects a unique `id`, `image`, and `gallery` array.
 - **Photography**: Replace any `.jpg` file inside `assets/images/` while preserving filenames (or update the corresponding `image` / `gallery` paths in `js/properties.js`).
-- **Agency Details & Forms**: Update placeholder contact details in `index.html` and `property.html`. To connect forms to a real service in production, replace the client-side submit handlers in `js/script.js` and `js/property-details.js` with `fetch()` requests to an endpoint such as Formspree or a custom API.
+- **WhatsApp & Site Base URL**: Update `DEMO_WHATSAPP_NUMBER` and `SITE_BASE_URL` at the top of `js/properties.js` (and Open Graph URLs in `index.html` / `property.html` if deploying to a different domain).
 
 ---
 

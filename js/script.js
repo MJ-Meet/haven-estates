@@ -15,23 +15,10 @@
   var BUDGET_PRESETS = {
     all: {
       min: [
-        { value: '', label: 'No Minimum' },
-        { value: '40000', label: '₹40,000 (Rent)' },
-        { value: '100000', label: '₹1,00,000 (Rent)' },
-        { value: '5000000', label: '₹50 Lac' },
-        { value: '10000000', label: '₹1 Cr' },
-        { value: '25000000', label: '₹2.5 Cr' },
-        { value: '50000000', label: '₹5 Cr' }
+        { value: '', label: 'Select Buy or Rent first' }
       ],
       max: [
-        { value: '', label: 'No Maximum' },
-        { value: '100000', label: '₹1,00,000 (Rent)' },
-        { value: '200000', label: '₹2,00,000 (Rent)' },
-        { value: '15000000', label: '₹1.5 Cr' },
-        { value: '30000000', label: '₹3 Cr' },
-        { value: '50000000', label: '₹5 Cr' },
-        { value: '75000000', label: '₹7.5 Cr' },
-        { value: '100000000', label: '₹10 Cr' }
+        { value: '', label: 'Select Buy or Rent first' }
       ]
     },
     Buy: {
@@ -102,6 +89,7 @@
     els.bedrooms = document.getElementById('filter-bedrooms');
     els.minBudget = document.getElementById('filter-min-budget');
     els.maxBudget = document.getElementById('filter-max-budget');
+    els.budgetModeHint = document.getElementById('budget-mode-hint');
     els.clearFiltersBtn = document.getElementById('clear-filters-btn');
     els.searchSummary = document.getElementById('search-summary');
 
@@ -109,12 +97,19 @@
     els.propertiesGrid = document.getElementById('properties-grid');
     els.resultsCount = document.getElementById('results-count');
     els.sortSelect = document.getElementById('sort-select');
+    els.activeFiltersBar = document.getElementById('active-filters-bar');
+    els.activeFiltersChips = document.getElementById('active-filters-chips');
+    els.toolbarResetBtn = document.getElementById('toolbar-reset-btn');
     els.emptyState = document.getElementById('empty-state');
     els.emptyStateMessage = document.getElementById('empty-state-message');
+    els.emptyActiveSummary = document.getElementById('empty-active-summary');
     els.emptyResetBtn = document.getElementById('empty-reset-btn');
+    els.emptyShowBuyBtn = document.getElementById('empty-show-buy-btn');
+    els.emptyShowRentBtn = document.getElementById('empty-show-rent-btn');
     els.loadMoreWrap = document.getElementById('load-more-wrap');
     els.loadMoreBtn = document.getElementById('load-more-btn');
     els.loadMoreMeta = document.getElementById('load-more-meta');
+    els.neighbourhoodsGrid = document.getElementById('neighbourhoods-grid');
     els.backToTop = document.getElementById('back-to-top');
     els.contactPropertySelect = document.getElementById('contact-property');
   }
@@ -122,6 +117,7 @@
   function populateBudgetSelects(listingMode, preserveSelection) {
     var mode = BUDGET_PRESETS[listingMode] ? listingMode : 'all';
     var preset = BUDGET_PRESETS[mode];
+    var isAllMode = mode === 'all';
     var prevMin = preserveSelection ? els.minBudget.value : '';
     var prevMax = preserveSelection ? els.maxBudget.value : '';
 
@@ -131,6 +127,21 @@
     els.maxBudget.innerHTML = preset.max.map(function (opt) {
       return '<option value="' + opt.value + '">' + opt.label + '</option>';
     }).join('');
+
+    els.minBudget.disabled = isAllMode;
+    els.maxBudget.disabled = isAllMode;
+
+    if (els.budgetModeHint) {
+      els.budgetModeHint.hidden = !isAllMode;
+    }
+
+    if (isAllMode) {
+      els.minBudget.value = '';
+      els.maxBudget.value = '';
+      state.minBudget = '';
+      state.maxBudget = '';
+      return;
+    }
 
     var hasMin = preset.min.some(function (o) { return o.value === prevMin; });
     var hasMax = preset.max.some(function (o) { return o.value === prevMax; });
@@ -159,10 +170,72 @@
       pill.classList.toggle('is-active', active);
     });
 
+    document.querySelectorAll('[data-mode-tab]').forEach(function (tab) {
+      var modeVal = tab.getAttribute('data-mode-tab');
+      var active = !state.savedOnly && modeVal === state.listingType;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
     if (els.navSavedBtn) {
       els.navSavedBtn.classList.toggle('is-active', state.savedOnly);
       els.navSavedBtn.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
     }
+  }
+
+  function getActiveFilterItems() {
+    var items = [];
+    if (state.savedOnly) {
+      items.push({ key: 'savedOnly', label: 'Saved Favourites' });
+    }
+    if (state.location.trim()) {
+      items.push({ key: 'location', label: 'Location: ' + state.location.trim() });
+    }
+    if (state.listingType !== 'all') {
+      items.push({ key: 'listingType', label: 'Listing: ' + state.listingType });
+    }
+    if (state.propertyType !== 'all') {
+      items.push({ key: 'propertyType', label: 'Type: ' + state.propertyType });
+    }
+    if (state.bedrooms !== 'all') {
+      var bedLabel = state.bedrooms === '0' ? 'Commercial / Studio' : state.bedrooms + '+ Beds';
+      items.push({ key: 'bedrooms', label: bedLabel });
+    }
+    if (state.minBudget !== '') {
+      items.push({
+        key: 'minBudget',
+        label: 'Min: ' + dataApi.formatINR(Number(state.minBudget), state.listingType)
+      });
+    }
+    if (state.maxBudget !== '') {
+      items.push({
+        key: 'maxBudget',
+        label: 'Max: ' + dataApi.formatINR(Number(state.maxBudget), state.listingType)
+      });
+    }
+    return items;
+  }
+
+  function renderActiveFiltersBar() {
+    if (!els.activeFiltersBar || !els.activeFiltersChips) return;
+    var items = getActiveFilterItems();
+
+    if (items.length === 0) {
+      els.activeFiltersBar.hidden = true;
+      els.activeFiltersChips.innerHTML = '';
+      return items;
+    }
+
+    els.activeFiltersBar.hidden = false;
+    els.activeFiltersChips.innerHTML = items.map(function (item) {
+      return (
+        '<button type="button" class="active-chip" data-clear-filter="' + dataApi.escapeHtml(item.key) + '" aria-label="Remove filter ' + dataApi.escapeHtml(item.label) + '">' +
+          '<span>' + dataApi.escapeHtml(item.label) + '</span>' +
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+        '</button>'
+      );
+    }).join('');
+    return items;
   }
 
   function syncFormInputsFromState() {
@@ -234,6 +307,7 @@
     var matches = getFilteredAndSortedProperties();
     var total = matches.length;
     var visible = matches.slice(0, state.visibleCount);
+    var activeItems = renderActiveFiltersBar() || [];
 
     if (total === 0) {
       els.propertiesGrid.innerHTML = '';
@@ -241,7 +315,12 @@
       els.loadMoreWrap.hidden = true;
       els.emptyStateMessage.textContent = state.savedOnly
         ? 'You have not saved any properties yet. Click the heart icon on any listing to bookmark it locally.'
-        : 'No demonstration listings match your active search criteria. Try broadening your budget range or resetting all filters.';
+        : 'No demonstration listings match your active search criteria. Try removing a filter or switching transaction mode.';
+      if (els.emptyActiveSummary) {
+        els.emptyActiveSummary.textContent = activeItems.length
+          ? 'Active criteria: ' + activeItems.map(function (i) { return i.label; }).join(' · ')
+          : '';
+      }
     } else {
       els.emptyState.hidden = true;
       els.propertiesGrid.innerHTML = visible.map(function (p) {
@@ -266,6 +345,9 @@
     if (els.searchSummary) {
       els.searchSummary.innerHTML =
         '<strong>' + total + '</strong> ' + summaryLabel + ' ' + (total === 1 ? 'property' : 'properties') + ' across Ahmedabad';
+    }
+    if (window.HavenCompare && typeof window.HavenCompare.refresh === 'function') {
+      window.HavenCompare.refresh();
     }
   }
 
@@ -317,19 +399,72 @@
       renderAllProperties();
     });
 
-    // Live filter updates on select changes
+    // Segmented Buy / Rent mode tabs inside search panel
+    document.querySelectorAll('[data-mode-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var val = tab.getAttribute('data-mode-tab');
+        state.listingType = val;
+        state.savedOnly = false;
+        state.visibleCount = PAGE_SIZE;
+        els.listingType.value = val;
+        populateBudgetSelects(val, false);
+        syncQuickFilterPills();
+        renderAllProperties();
+      });
+    });
+
+    // Live filter updates on select changes (with min/max budget consistency guard)
     [els.propertyType, els.bedrooms, els.minBudget, els.maxBudget].forEach(function (control) {
       control.addEventListener('change', function () {
         state.propertyType = els.propertyType.value;
         state.bedrooms = els.bedrooms.value;
         state.minBudget = els.minBudget.value;
         state.maxBudget = els.maxBudget.value;
+
+        if (state.minBudget && state.maxBudget && Number(state.minBudget) > Number(state.maxBudget)) {
+          if (control === els.minBudget) {
+            state.maxBudget = '';
+            els.maxBudget.value = '';
+          } else {
+            state.minBudget = '';
+            els.minBudget.value = '';
+          }
+        }
+
         state.savedOnly = false;
         state.visibleCount = PAGE_SIZE;
         syncQuickFilterPills();
         renderAllProperties();
       });
     });
+
+    // Active filter chip removal
+    if (els.activeFiltersChips) {
+      els.activeFiltersChips.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-clear-filter]');
+        if (!chip) return;
+        var key = chip.getAttribute('data-clear-filter');
+        state.visibleCount = PAGE_SIZE;
+        if (key === 'savedOnly') state.savedOnly = false;
+        if (key === 'location') state.location = '';
+        if (key === 'propertyType') state.propertyType = 'all';
+        if (key === 'bedrooms') state.bedrooms = 'all';
+        if (key === 'minBudget') {
+          state.minBudget = '';
+          els.minBudget.value = '';
+        }
+        if (key === 'maxBudget') {
+          state.maxBudget = '';
+          els.maxBudget.value = '';
+        }
+        if (key === 'listingType') {
+          state.listingType = 'all';
+          populateBudgetSelects('all', false);
+        }
+        syncFormInputsFromState();
+        renderAllProperties();
+      });
+    }
 
     // Search form submit updates location + scrolls smoothly to results
     els.searchForm.addEventListener('submit', function (e) {
@@ -361,6 +496,28 @@
     // Clear Filters buttons
     els.clearFiltersBtn.addEventListener('click', resetAllFilters);
     els.emptyResetBtn.addEventListener('click', resetAllFilters);
+    if (els.toolbarResetBtn) els.toolbarResetBtn.addEventListener('click', resetAllFilters);
+
+    if (els.emptyShowBuyBtn) {
+      els.emptyShowBuyBtn.addEventListener('click', function () {
+        resetAllFilters();
+        state.listingType = 'Buy';
+        els.listingType.value = 'Buy';
+        populateBudgetSelects('Buy', false);
+        syncQuickFilterPills();
+        renderAllProperties();
+      });
+    }
+    if (els.emptyShowRentBtn) {
+      els.emptyShowRentBtn.addEventListener('click', function () {
+        resetAllFilters();
+        state.listingType = 'Rent';
+        els.listingType.value = 'Rent';
+        populateBudgetSelects('Rent', false);
+        syncQuickFilterPills();
+        renderAllProperties();
+      });
+    }
 
     // Quick filter pills (All, Buy, Rent, Saved)
     document.querySelectorAll('[data-quick-filter]').forEach(function (pill) {
@@ -733,6 +890,229 @@
         });
       }
     }
+    if (window.HavenCompare && typeof window.HavenCompare.refresh === 'function') {
+      window.HavenCompare.refresh();
+    }
+  }
+
+  function renderNeighbourhoods() {
+    if (!els.neighbourhoodsGrid || !dataApi.neighbourhoods) return;
+
+    els.neighbourhoodsGrid.innerHTML = dataApi.neighbourhoods.map(function (area) {
+      var matchingCount = dataApi.properties.filter(function (p) {
+        return (p.location + ' ' + p.areaTag).toLowerCase().indexOf(area.name.toLowerCase()) !== -1;
+      }).length;
+
+      return (
+        '<article class="neighbourhood-card">' +
+          '<div class="neighbourhood-card__media">' +
+            '<img src="' + dataApi.escapeHtml(area.image) + '" alt="Illustrative architecture in ' + dataApi.escapeHtml(area.name) + ', Ahmedabad" loading="lazy" decoding="async" width="600" height="400">' +
+            '<span class="neighbourhood-card__count">' + matchingCount + ' Demo ' + (matchingCount === 1 ? 'Listing' : 'Listings') + '</span>' +
+          '</div>' +
+          '<div class="neighbourhood-card__body">' +
+            '<span class="neighbourhood-card__tagline">' + dataApi.escapeHtml(area.tagline) + '</span>' +
+            '<h3>' + dataApi.escapeHtml(area.name) + '</h3>' +
+            '<p>' + dataApi.escapeHtml(area.description) + '</p>' +
+            '<ul class="neighbourhood-card__tags">' +
+              area.highlights.map(function (tag) {
+                return '<li>' + dataApi.escapeHtml(tag) + '</li>';
+              }).join('') +
+            '</ul>' +
+            '<button type="button" class="btn btn--outline btn--sm btn--full" data-area-explore="' + dataApi.escapeHtml(area.name) + '">' +
+              '<span>Explore ' + dataApi.escapeHtml(area.name) + ' Listings</span>' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    els.neighbourhoodsGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-area-explore]');
+      if (!btn) return;
+      var areaName = btn.getAttribute('data-area-explore');
+      resetAllFilters();
+      state.location = areaName;
+      syncFormInputsFromState();
+      renderAllProperties();
+      var propSection = document.getElementById('properties');
+      if (propSection) propSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function initMortgageCalculator() {
+    var presetSelect = document.getElementById('calc-property-preset');
+    var priceInput = document.getElementById('calc-price');
+    var priceRange = document.getElementById('calc-price-range');
+    var priceFormatted = document.getElementById('calc-price-formatted');
+    var downAmtInput = document.getElementById('calc-down-amount');
+    var downPctInput = document.getElementById('calc-down-percent');
+    var downRange = document.getElementById('calc-down-range');
+    var downFormatted = document.getElementById('calc-down-formatted');
+    var rateInput = document.getElementById('calc-rate');
+    var rateRange = document.getElementById('calc-rate-range');
+    var yearsInput = document.getElementById('calc-years');
+    var yearsRange = document.getElementById('calc-years-range');
+
+    var emiOut = document.getElementById('calc-emi');
+    var emiSub = document.getElementById('calc-emi-sub');
+    var loanOut = document.getElementById('calc-loan-amount');
+    var interestOut = document.getElementById('calc-total-interest');
+    var repaymentOut = document.getElementById('calc-total-repayment');
+    var barPrincipal = document.getElementById('calc-bar-principal');
+    var barInterest = document.getElementById('calc-bar-interest');
+    var pctPrincipal = document.getElementById('calc-pct-principal');
+    var pctInterest = document.getElementById('calc-pct-interest');
+
+    if (!priceInput || !emiOut) return;
+
+    if (presetSelect) {
+      var buyProps = dataApi.properties.filter(function (p) { return p.listingType === 'Buy'; });
+      presetSelect.insertAdjacentHTML('beforeend', buyProps.map(function (p) {
+        return '<option value="' + p.price + '">' + dataApi.escapeHtml(p.title + ' — ' + p.priceDisplay) + '</option>';
+      }).join(''));
+    }
+
+    function clamp(num, min, max) {
+      if (!Number.isFinite(num)) return min;
+      return Math.min(Math.max(num, min), max);
+    }
+
+    function calculateAndRender() {
+      var price = clamp(parseFloat(priceInput.value), 500000, 500000000);
+      var downAmt = clamp(parseFloat(downAmtInput.value), 0, price);
+      var rate = clamp(parseFloat(rateInput.value), 1, 25);
+      var years = clamp(parseFloat(yearsInput.value), 1, 35);
+
+      var loanAmount = Math.max(0, price - downAmt);
+      var months = Math.round(years * 12);
+      var monthlyRate = rate / 12 / 100;
+
+      var emi = 0;
+      if (loanAmount > 0 && months > 0) {
+        if (monthlyRate === 0) {
+          emi = loanAmount / months;
+        } else {
+          var factor = Math.pow(1 + monthlyRate, months);
+          emi = (loanAmount * monthlyRate * factor) / (factor - 1);
+        }
+      }
+
+      var totalRepayment = emi * months;
+      var totalInterest = Math.max(0, totalRepayment - loanAmount);
+      var downPct = price > 0 ? Math.round((downAmt / price) * 100) : 0;
+
+      if (priceFormatted) priceFormatted.textContent = dataApi.formatINR(price, 'Buy');
+      if (downFormatted) downFormatted.textContent = downPct + '% (' + dataApi.formatINR(downAmt, 'Buy') + ')';
+
+      emiOut.textContent = dataApi.formatExactINR(emi);
+      if (emiSub) {
+        emiSub.textContent = 'Based on ' + rate.toFixed(2) + '% p.a. over ' + years + ' years (' + months + ' monthly instalments)';
+      }
+      if (loanOut) loanOut.textContent = dataApi.formatExactINR(loanAmount);
+      if (interestOut) interestOut.textContent = dataApi.formatExactINR(totalInterest);
+      if (repaymentOut) repaymentOut.textContent = dataApi.formatExactINR(totalRepayment);
+
+      var principalShare = totalRepayment > 0 ? Math.round((loanAmount / totalRepayment) * 100) : 100;
+      var interestShare = Math.max(0, 100 - principalShare);
+      if (barPrincipal) barPrincipal.style.width = principalShare + '%';
+      if (barInterest) barInterest.style.width = interestShare + '%';
+      if (pctPrincipal) pctPrincipal.textContent = principalShare + '%';
+      if (pctInterest) pctInterest.textContent = interestShare + '%';
+    }
+
+    function syncDownFromPercent(pct) {
+      var price = clamp(parseFloat(priceInput.value), 500000, 500000000);
+      var cleanPct = clamp(pct, 0, 90);
+      downPctInput.value = String(cleanPct);
+      if (downRange) downRange.value = String(clamp(cleanPct, 10, 80));
+      downAmtInput.value = String(Math.round((price * cleanPct) / 100));
+      calculateAndRender();
+    }
+
+    function syncPrice(newPrice) {
+      var cleanPrice = clamp(newPrice, 500000, 500000000);
+      priceInput.value = String(cleanPrice);
+      if (priceRange) priceRange.value = String(clamp(cleanPrice, 5000000, 120000000));
+      var pct = clamp(parseFloat(downPctInput.value) || 20, 0, 90);
+      downAmtInput.value = String(Math.round((cleanPrice * pct) / 100));
+      calculateAndRender();
+    }
+
+    if (presetSelect) {
+      presetSelect.addEventListener('change', function () {
+        if (!presetSelect.value) return;
+        syncPrice(Number(presetSelect.value));
+      });
+    }
+
+    priceInput.addEventListener('input', function () {
+      if (presetSelect) presetSelect.value = '';
+      syncPrice(parseFloat(priceInput.value) || 500000);
+    });
+    if (priceRange) {
+      priceRange.addEventListener('input', function () {
+        if (presetSelect) presetSelect.value = '';
+        syncPrice(parseFloat(priceRange.value));
+      });
+    }
+
+    downAmtInput.addEventListener('input', function () {
+      var price = clamp(parseFloat(priceInput.value), 500000, 500000000);
+      var amt = clamp(parseFloat(downAmtInput.value) || 0, 0, price);
+      var pct = Math.round((amt / price) * 100);
+      downPctInput.value = String(pct);
+      if (downRange) downRange.value = String(clamp(pct, 10, 80));
+      calculateAndRender();
+    });
+
+    downPctInput.addEventListener('input', function () {
+      syncDownFromPercent(parseFloat(downPctInput.value) || 0);
+    });
+    if (downRange) {
+      downRange.addEventListener('input', function () {
+        syncDownFromPercent(parseFloat(downRange.value));
+      });
+    }
+
+    rateInput.addEventListener('input', function () {
+      var r = clamp(parseFloat(rateInput.value) || 1, 1, 25);
+      if (rateRange) rateRange.value = String(clamp(r, 6, 15));
+      calculateAndRender();
+    });
+    if (rateRange) {
+      rateRange.addEventListener('input', function () {
+        rateInput.value = rateRange.value;
+        calculateAndRender();
+      });
+    }
+
+    yearsInput.addEventListener('input', function () {
+      var y = clamp(parseFloat(yearsInput.value) || 1, 1, 35);
+      if (yearsRange) yearsRange.value = String(clamp(y, 5, 30));
+      calculateAndRender();
+    });
+    if (yearsRange) {
+      yearsRange.addEventListener('input', function () {
+        yearsInput.value = yearsRange.value;
+        calculateAndRender();
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var calcPriceParam = params.get('calcPrice');
+    if (calcPriceParam && Number(calcPriceParam) >= 500000) {
+      var targetPrice = Number(calcPriceParam);
+      if (presetSelect) {
+        var hasPreset = Array.prototype.some.call(presetSelect.options, function (o) {
+          return Number(o.value) === targetPrice;
+        });
+        if (hasPreset) presetSelect.value = String(targetPrice);
+      }
+      syncPrice(targetPrice);
+    } else {
+      calculateAndRender();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -742,6 +1122,8 @@
     updateSavedCounts();
     renderFeaturedProperties();
     renderAllProperties();
+    renderNeighbourhoods();
+    initMortgageCalculator();
     populateContactProperties();
     bindPropertyInteractions();
     initForms();

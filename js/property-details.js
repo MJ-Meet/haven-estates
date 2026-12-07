@@ -80,12 +80,19 @@
       .filter(function (p) { return p.id !== target.id; })
       .map(function (p) {
         var score = 0;
-        if (p.listingType === target.listingType) score += 3;
+        if (p.listingType === target.listingType) score += 5;
         if (p.propertyType === target.propertyType) score += 3;
         if (p.areaTag === target.areaTag) score += 2;
+        if (target.price > 0 && p.listingType === target.listingType) {
+          var ratio = Math.abs(p.price - target.price) / target.price;
+          if (ratio <= 0.45) score += 2;
+        }
         return { prop: p, score: score };
       })
-      .sort(function (a, b) { return b.score - a.score; })
+      .sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return Math.abs(a.prop.price - target.price) - Math.abs(b.prop.price - target.price);
+      })
       .slice(0, 3)
       .map(function (item) { return item.prop; });
   }
@@ -109,6 +116,8 @@
     var imgEl = document.getElementById('lightbox-image');
     var captionEl = document.getElementById('lightbox-caption');
     var counterEl = document.getElementById('lightbox-counter');
+    var thumbsWrap = document.getElementById('lightbox-thumbs');
+    var liveEl = document.getElementById('lightbox-live');
     var closeBtn = document.getElementById('lightbox-close');
     var prevBtn = document.getElementById('lightbox-prev');
     var nextBtn = document.getElementById('lightbox-next');
@@ -117,6 +126,33 @@
 
     var currentIndex = 0;
     var lastFocused = null;
+    var bgRegions = [
+      document.getElementById('site-header'),
+      document.getElementById('main-content'),
+      document.querySelector('.site-footer')
+    ].filter(Boolean);
+
+    if (thumbsWrap) {
+      thumbsWrap.innerHTML = gallery.map(function (item, idx) {
+        return (
+          '<button type="button" class="lightbox__thumb" data-lightbox-thumb="' + idx + '" aria-label="View photo ' + (idx + 1) + ': ' + escapeHtml(item.caption || item.alt) + '">' +
+            '<img src="' + escapeHtml(item.src) + '" alt="" width="96" height="64">' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function setBackgroundInert(state) {
+      bgRegions.forEach(function (el) {
+        if (state) {
+          el.setAttribute('aria-hidden', 'true');
+          el.inert = true;
+        } else {
+          el.removeAttribute('aria-hidden');
+          el.inert = false;
+        }
+      });
+    }
 
     function showSlide(index) {
       currentIndex = (index + gallery.length) % gallery.length;
@@ -125,21 +161,41 @@
       imgEl.alt = item.alt;
       captionEl.textContent = item.caption || item.alt;
       counterEl.textContent = (currentIndex + 1) + ' / ' + gallery.length;
+      if (liveEl) {
+        liveEl.textContent = 'Photo ' + (currentIndex + 1) + ' of ' + gallery.length + ': ' + (item.caption || item.alt);
+      }
+      if (thumbsWrap) {
+        thumbsWrap.querySelectorAll('[data-lightbox-thumb]').forEach(function (btn, idx) {
+          var active = idx === currentIndex;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-current', active ? 'true' : 'false');
+        });
+      }
     }
 
-    function openLightbox(index) {
-      lastFocused = document.activeElement;
+    function getLightboxFocusables() {
+      return Array.prototype.slice.call(
+        lightbox.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) {
+        return !el.hidden && el.offsetParent !== null;
+      });
+    }
+
+    function openLightbox(index, triggerEl) {
+      lastFocused = triggerEl || document.activeElement;
       showSlide(index);
       lightbox.hidden = false;
-      requestAnimationFrame(function () {
-        lightbox.classList.add('is-open');
-      });
+      void lightbox.offsetWidth;
+      lightbox.classList.add('is-open');
+      setBackgroundInert(true);
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
     }
 
     function closeLightbox() {
+      if (!lightbox.classList.contains('is-open')) return;
       lightbox.classList.remove('is-open');
+      setBackgroundInert(false);
       document.body.style.overflow = '';
       setTimeout(function () {
         if (!lightbox.classList.contains('is-open')) {
@@ -154,9 +210,18 @@
     document.querySelectorAll('[data-gallery-index]').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
         var idx = parseInt(trigger.getAttribute('data-gallery-index'), 10) || 0;
-        openLightbox(idx);
+        openLightbox(idx, trigger);
       });
     });
+
+    if (thumbsWrap) {
+      thumbsWrap.addEventListener('click', function (e) {
+        var thumbBtn = e.target.closest('[data-lightbox-thumb]');
+        if (!thumbBtn) return;
+        var idx = parseInt(thumbBtn.getAttribute('data-lightbox-thumb'), 10) || 0;
+        showSlide(idx);
+      });
+    }
 
     prevBtn.addEventListener('click', function () { showSlide(currentIndex - 1); });
     nextBtn.addEventListener('click', function () { showSlide(currentIndex + 1); });
@@ -177,6 +242,27 @@
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         showSlide(currentIndex + 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        showSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        showSlide(gallery.length - 1);
+      } else if (e.key === 'Tab') {
+        var focusables = getLightboxFocusables();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (!lightbox.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -258,9 +344,14 @@
       if (!validate()) return;
 
       var visitorName = document.getElementById('detail-name').value.trim();
+      var enquiryTypeEl = document.getElementById('detail-enquiry-type');
+      var visitSlotEl = document.getElementById('detail-visit-slot');
+      var enquiryType = enquiryTypeEl ? enquiryTypeEl.value : 'Property Enquiry';
+      var visitSlot = visitSlotEl ? visitSlotEl.value : 'Flexible';
+
       successText.textContent =
-        'Thank you, ' + visitorName + '. Your demonstration enquiry for "' + property.title +
-        '" passed client-side validation. Because Haven Estates is a static portfolio project, no enquiry was sent to an agency.';
+        'Thank you, ' + visitorName + '. Your "' + enquiryType + '" request (' + visitSlot + ') for "' +
+        property.title + '" passed client-side validation. Because Haven Estates is a static portfolio project, no enquiry was sent to an agency.';
       form.hidden = true;
       successBox.hidden = false;
     });
@@ -276,14 +367,30 @@
     }
   }
 
+  function setMetaAttr(selector, attr, val) {
+    var el = document.querySelector(selector);
+    if (el && val) el.setAttribute(attr, val);
+  }
+
   function renderPropertyDetail(root, property) {
-    document.title = property.title + ' | HAVEN ESTATES — Ahmedabad';
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', property.summary);
-    }
+    var pageTitle = property.title + ' in ' + property.areaTag + ' | HAVEN ESTATES';
+    var pageUrl = dataApi.SITE_BASE_URL + 'property.html?id=' + encodeURIComponent(property.id);
+    var absImg = dataApi.SITE_BASE_URL + property.image;
+
+    document.title = pageTitle;
+    setMetaAttr('meta[name="description"]', 'content', property.summary);
+    setMetaAttr('meta[property="og:title"]', 'content', pageTitle);
+    setMetaAttr('meta[property="og:description"]', 'content', property.summary);
+    setMetaAttr('meta[property="og:image"]', 'content', absImg);
+    setMetaAttr('meta[property="og:url"]', 'content', pageUrl);
+    setMetaAttr('meta[name="twitter:title"]', 'content', pageTitle);
+    setMetaAttr('meta[name="twitter:description"]', 'content', property.summary);
+    setMetaAttr('meta[name="twitter:image"]', 'content', absImg);
+    setMetaAttr('link[rel="canonical"]', 'href', pageUrl);
 
     var saved = dataApi.isFavourite(property.id);
+    var compared = dataApi.isCompared(property.id);
+    var whatsappUrl = dataApi.buildWhatsAppUrl(property);
     var priceText = property.priceDisplay || dataApi.formatINR(property.price, property.listingType);
     var bedsText = property.bedrooms > 0 ? property.bedrooms + ' Bedrooms' : property.bedroomsLabel;
     var gallery = property.gallery && property.gallery.length ? property.gallery : [
@@ -334,11 +441,23 @@
             '<div class="detail-header__right">' +
               '<div class="detail-header__price">' + escapeHtml(priceText) + '</div>' +
               '<div class="detail-header__actions">' +
+                '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" id="detail-whatsapp-btn">' +
+                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
+                    '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+                  '</svg>' +
+                  '<span>WhatsApp Enquiry</span>' +
+                '</a>' +
                 '<button type="button" class="btn btn--outline btn--sm" id="detail-fav-btn" data-fav-id="' + escapeHtml(property.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' +
                   '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
                     '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>' +
                   '</svg>' +
                   '<span>' + (saved ? 'Saved to Favourites' : 'Save Property') + '</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn--compare btn--sm' + (compared ? ' is-active' : '') + '" id="detail-compare-btn" data-compare-id="' + escapeHtml(property.id) + '" aria-pressed="' + (compared ? 'true' : 'false') + '">' +
+                  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+                    '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' +
+                  '</svg>' +
+                  '<span>' + (compared ? 'Added to Compare' : 'Compare') + '</span>' +
                 '</button>' +
                 '<button type="button" class="btn btn--outline btn--sm" id="copy-link-btn">Copy Link</button>' +
               '</div>' +
@@ -352,7 +471,7 @@
           '<div class="detail-gallery">' +
             '<div class="detail-gallery__main">' +
               '<button type="button" class="gallery-trigger" data-gallery-index="0" aria-label="Open full photo gallery: ' + escapeHtml(mainPhoto.caption || mainPhoto.alt) + '">' +
-                '<img src="' + escapeHtml(mainPhoto.src) + '" alt="' + escapeHtml(mainPhoto.alt) + '" width="1200" height="800">' +
+                '<img src="' + escapeHtml(mainPhoto.src) + '" alt="' + escapeHtml(mainPhoto.alt) + '" fetchpriority="high" decoding="async" width="1200" height="800">' +
                 '<span class="gallery-trigger__pill">' +
                   '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
                     '<rect x="3" y="3" width="18" height="18" rx="2"/>' +
@@ -367,7 +486,7 @@
               thumbs.map(function (item, idx) {
                 return (
                   '<button type="button" class="gallery-trigger" data-gallery-index="' + (idx + 1) + '" aria-label="Enlarge photo ' + (idx + 2) + ': ' + escapeHtml(item.caption || item.alt) + '">' +
-                    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt) + '" loading="lazy" width="600" height="400">' +
+                    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt) + '" loading="lazy" decoding="async" width="600" height="400">' +
                   '</button>'
                 );
               }).join('') +
@@ -451,9 +570,41 @@
           '<aside class="detail-sidebar">' +
             '<div class="form-card">' +
               '<h2 style="font-family:var(--font-serif);font-size:1.45rem;color:var(--color-navy);margin-bottom:0.35rem;">Enquire About This Property</h2>' +
-              '<p style="font-size:0.88rem;color:var(--color-grey-dark);margin-bottom:1.2rem;">Frontend demonstration form — validates locally without sending data to a real agency.</p>' +
+              '<p style="font-size:0.88rem;color:var(--color-grey-dark);margin-bottom:1.1rem;">Frontend demonstration form — validates locally without sending data to a real agency.</p>' +
+
+              '<div class="sidebar-quick-actions">' +
+                '<a href="' + escapeHtml(whatsappUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full" id="sidebar-whatsapp-btn">' +
+                  '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
+                    '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+                  '</svg>' +
+                  '<span>Chat on WhatsApp (Demo Number)</span>' +
+                '</a>' +
+                '<p class="whatsapp-demo-note">Uses placeholder demo number +91 79 4000 0000 (replaceable in js/properties.js).</p>' +
+                (property.listingType === 'Buy'
+                  ? '<a href="index.html?calcPrice=' + encodeURIComponent(String(property.price)) + '#mortgage-calculator" class="btn btn--outline btn--sm btn--full">Estimate Monthly EMI</a>'
+                  : '') +
+              '</div>' +
 
               '<form id="detail-enquiry-form" class="form-grid" novalidate>' +
+                '<div class="form-field form-grid--full">' +
+                  '<label for="detail-enquiry-type" class="form-field__label">Enquiry Type</label>' +
+                  '<select id="detail-enquiry-type" class="form-control">' +
+                    '<option value="Schedule Site Visit">Schedule Site Visit</option>' +
+                    '<option value="Request Brochure &amp; Floorplan">Request Brochure &amp; Floorplan</option>' +
+                    '<option value="Request Call Back">Request Call Back</option>' +
+                    '<option value="Video Walkthrough">Video Walkthrough</option>' +
+                  '</select>' +
+                '</div>' +
+
+                '<div class="form-field form-grid--full">' +
+                  '<label for="detail-visit-slot" class="form-field__label">Preferred Time</label>' +
+                  '<select id="detail-visit-slot" class="form-control">' +
+                    '<option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>' +
+                    '<option value="Afternoon (1 PM – 4 PM)">Afternoon (1 PM – 4 PM)</option>' +
+                    '<option value="Evening (4 PM – 7 PM)">Evening (4 PM – 7 PM)</option>' +
+                  '</select>' +
+                '</div>' +
+
                 '<div class="form-field form-grid--full">' +
                   '<label for="detail-name" class="form-field__label">Full Name *</label>' +
                   '<input type="text" id="detail-name" class="form-control" placeholder="Your full name" required>' +
@@ -556,6 +707,9 @@
 
     initLightbox(gallery);
     initEnquiryForm(property);
+    if (window.HavenCompare && typeof window.HavenCompare.refresh === 'function') {
+      window.HavenCompare.refresh();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

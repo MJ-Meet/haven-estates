@@ -8,7 +8,15 @@
   <meta property="og:title" content="HAVEN ESTATES | Find a Place That Feels Like Home">
   <meta property="og:description" content="Discover exceptional demonstration residences across Bodakdev, Satellite, Thaltej, Prahlad Nagar, and South Bopal in Ahmedabad.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero-luxury-residence.jpg">
+  <meta property="og:url" content="https://mj-meet.github.io/haven-estates/">
+  <meta property="og:image" content="https://mj-meet.github.io/haven-estates/assets/images/hero-luxury-residence.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HAVEN ESTATES | Architectural Homes &amp; Luxury Real Estate in Ahmedabad">
+  <meta name="twitter:description" content="Explore Haven Estates — curated architectural residences, neighbourhood guides, property comparison, and EMI planning tools for Ahmedabad.">
+  <meta name="twitter:image" content="https://mj-meet.github.io/haven-estates/assets/images/hero-luxury-residence.jpg">
+  <link rel="canonical" href="https://mj-meet.github.io/haven-estates/">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,7 +100,7 @@
     <!-- C. Hero Section -->
     <section class="hero" id="home">
       <div class="hero__media" aria-hidden="true">
-        <img src="assets/images/hero-luxury-residence.jpg" alt="Modern luxury villa residence with warm evening lighting and pool" width="1600" height="1000" fetchpriority="high">
+        <img src="assets/images/hero-luxury-residence.jpg" alt="Modern luxury villa residence with warm evening lighting and pool" width="1600" height="1000" fetchpriority="high" decoding="async">
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
 
@@ -137,8 +145,15 @@
       <div class="container">
         <div class="search-panel">
           <div class="search-panel__header">
-            <h2 class="search-panel__title">Refine Your Property Search</h2>
-            <p class="search-panel__summary" id="search-summary">Showing <strong>12</strong> demonstration properties across Ahmedabad</p>
+            <div>
+              <h2 class="search-panel__title">Refine Your Property Search</h2>
+              <p class="search-panel__summary" id="search-summary">Showing <strong>12</strong> demonstration properties across Ahmedabad</p>
+            </div>
+            <div class="search-mode-tabs" role="group" aria-label="Transaction mode">
+              <button type="button" class="search-mode-tab is-active" data-mode-tab="all" aria-pressed="true">All Listings</button>
+              <button type="button" class="search-mode-tab" data-mode-tab="Buy" aria-pressed="false">Buy (Sale)</button>
+              <button type="button" class="search-mode-tab" data-mode-tab="Rent" aria-pressed="false">Rent (Monthly)</button>
+            </div>
           </div>
 
           <form class="search-form" id="property-search-form" novalidate>
@@ -161,8 +176,8 @@
               <label for="filter-listing-type" class="form-field__label">Listing Type</label>
               <select id="filter-listing-type" name="listingType" class="form-control">
                 <option value="all">Buy or Rent (All)</option>
-                <option value="Buy">Buy</option>
-                <option value="Rent">Rent</option>
+                <option value="Buy">Buy (Sale Price)</option>
+                <option value="Rent">Rent (Monthly)</option>
               </select>
             </div>
 
@@ -192,15 +207,15 @@
 
             <div class="form-field">
               <label for="filter-min-budget" class="form-field__label">Minimum Budget</label>
-              <select id="filter-min-budget" name="minBudget" class="form-control">
-                <option value="">No Minimum</option>
+              <select id="filter-min-budget" name="minBudget" class="form-control" disabled>
+                <option value="">Select Buy or Rent first</option>
               </select>
             </div>
 
             <div class="form-field">
               <label for="filter-max-budget" class="form-field__label">Maximum Budget</label>
-              <select id="filter-max-budget" name="maxBudget" class="form-control">
-                <option value="">No Maximum</option>
+              <select id="filter-max-budget" name="maxBudget" class="form-control" disabled>
+                <option value="">Select Buy or Rent first</option>
               </select>
             </div>
 
@@ -212,8 +227,10 @@
                 </svg>
                 <span>Search Properties</span>
               </button>
-              <button type="button" class="btn btn--outline" id="clear-filters-btn">Clear Filters</button>
+              <button type="button" class="btn btn--outline" id="clear-filters-btn">Reset Filters</button>
             </div>
+
+            <p class="budget-mode-hint form-grid--full" id="budget-mode-hint">Sale prices (₹ Lac / Cr) and monthly rents (₹ / mo) use separate scales. Choose <strong>Buy</strong> or <strong>Rent</strong> above to filter by budget accurately.</p>
           </form>
         </div>
       </div>
@@ -280,6 +297,12 @@
           </div>
         </div>
 
+        <div class="active-filters-bar" id="active-filters-bar" hidden aria-live="polite">
+          <span class="active-filters-bar__label">Active Filters:</span>
+          <div class="active-filters-bar__chips" id="active-filters-chips"></div>
+          <button type="button" class="btn btn--ghost btn--sm" id="toolbar-reset-btn">Reset All Filters</button>
+        </div>
+
         <div class="property-grid" id="properties-grid"></div>
 
         <div class="empty-state" id="empty-state" hidden>
@@ -290,13 +313,151 @@
             </svg>
           </div>
           <h3>No matching properties found</h3>
-          <p id="empty-state-message">No demonstration listings match your active search criteria. Try broadening your budget range, clearing a bedroom filter, or resetting all filters.</p>
-          <button type="button" class="btn btn--primary" id="empty-reset-btn">Clear All Filters</button>
+          <p id="empty-state-message">No demonstration listings match your active search criteria.</p>
+          <p class="empty-state__criteria" id="empty-active-summary"></p>
+          <div class="empty-state__actions">
+            <button type="button" class="btn btn--primary" id="empty-reset-btn">Clear All Filters</button>
+            <button type="button" class="btn btn--outline" id="empty-show-buy-btn">Show All Buy</button>
+            <button type="button" class="btn btn--outline" id="empty-show-rent-btn">Show All Rent</button>
+          </div>
         </div>
 
         <div class="load-more-wrap" id="load-more-wrap">
           <button type="button" class="btn btn--outline" id="load-more-btn">Load More Properties</button>
           <p class="load-more-meta" id="load-more-meta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- G2. Ahmedabad Neighbourhood Explorer (Illustrative Demo Content) -->
+    <section class="section section--white" id="neighbourhoods">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Ahmedabad Location Guide</span>
+            <h2 class="section-title">Explore Ahmedabad Neighbourhoods</h2>
+            <p class="section-subtitle">Discover the distinct architectural character of six prominent Ahmedabad corridors. Select an area to filter matching demonstration listings.</p>
+          </div>
+          <div class="demo-note" role="note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <span>Illustrative neighbourhood profiles — no live market pricing or distance claims</span>
+          </div>
+        </div>
+
+        <div class="neighbourhoods-grid" id="neighbourhoods-grid"></div>
+      </div>
+    </section>
+
+    <!-- G3. Home Loan & Mortgage EMI Calculator (Illustrative Estimate) -->
+    <section class="section" id="mortgage-calculator">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Financial Planning Tool (Demo)</span>
+            <h2 class="section-title">Home Loan &amp; EMI Calculator</h2>
+            <p class="section-subtitle">Model monthly repayments in Indian Rupees across property price, down payment, interest rate, and tenure.</p>
+          </div>
+          <div class="demo-note" role="note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <span>Illustrative mathematical estimate — not a bank loan offer</span>
+          </div>
+        </div>
+
+        <div class="calculator-grid reveal">
+          <div class="form-card calculator-inputs">
+            <div class="form-field">
+              <label for="calc-property-preset" class="form-field__label">Prefill From a Demo Buy Listing</label>
+              <select id="calc-property-preset" class="form-control">
+                <option value="">Custom Property Price</option>
+              </select>
+            </div>
+
+            <div class="calc-control-group">
+              <div class="calc-control-group__top">
+                <label for="calc-price" class="form-field__label">Property Price (INR)</label>
+                <span class="calc-badge-value" id="calc-price-formatted">₹1.85 Cr</span>
+              </div>
+              <input type="number" id="calc-price" class="form-control" min="500000" max="500000000" step="100000" value="18500000">
+              <input type="range" id="calc-price-range" class="calc-range" min="5000000" max="120000000" step="500000" value="18500000" aria-label="Property price slider">
+            </div>
+
+            <div class="calc-control-group">
+              <div class="calc-control-group__top">
+                <label for="calc-down-amount" class="form-field__label">Down Payment (INR &amp; %)</label>
+                <span class="calc-badge-value" id="calc-down-formatted">20% (₹37.0 Lac)</span>
+              </div>
+              <div class="calc-dual-inputs">
+                <input type="number" id="calc-down-amount" class="form-control" min="0" max="450000000" step="50000" value="3700000" aria-label="Down payment in rupees">
+                <div class="calc-percent-wrap">
+                  <input type="number" id="calc-down-percent" class="form-control" min="0" max="90" step="1" value="20" aria-label="Down payment percentage">
+                  <span class="calc-percent-unit" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <input type="range" id="calc-down-range" class="calc-range" min="10" max="80" step="1" value="20" aria-label="Down payment percentage slider">
+            </div>
+
+            <div class="calc-row-2col">
+              <div class="calc-control-group">
+                <div class="calc-control-group__top">
+                  <label for="calc-rate" class="form-field__label">Annual Interest Rate (%)</label>
+                </div>
+                <input type="number" id="calc-rate" class="form-control" min="1" max="20" step="0.05" value="8.5">
+                <input type="range" id="calc-rate-range" class="calc-range" min="6" max="15" step="0.05" value="8.5" aria-label="Annual interest rate slider">
+              </div>
+
+              <div class="calc-control-group">
+                <div class="calc-control-group__top">
+                  <label for="calc-years" class="form-field__label">Loan Duration (Years)</label>
+                </div>
+                <input type="number" id="calc-years" class="form-control" min="1" max="35" step="1" value="20">
+                <input type="range" id="calc-years-range" class="calc-range" min="5" max="30" step="1" value="20" aria-label="Loan duration years slider">
+              </div>
+            </div>
+          </div>
+
+          <div class="calculator-results">
+            <div class="calc-emi-hero">
+              <span class="calc-emi-hero__label">Estimated Monthly EMI</span>
+              <div class="calc-emi-hero__value" id="calc-emi" aria-live="polite">₹1,28,438</div>
+              <p class="calc-emi-hero__sub" id="calc-emi-sub">Based on 8.50% p.a. over 20 years (240 monthly instalments)</p>
+            </div>
+
+            <div class="calc-breakdown-grid">
+              <div class="calc-metric">
+                <span class="calc-metric__label">Loan Amount (Principal)</span>
+                <span class="calc-metric__value" id="calc-loan-amount">₹1,48,00,000</span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-metric__label">Total Interest Payable</span>
+                <span class="calc-metric__value" id="calc-total-interest">₹1,60,25,137</span>
+              </div>
+              <div class="calc-metric calc-metric--wide">
+                <span class="calc-metric__label">Total Repayment (Principal + Interest)</span>
+                <span class="calc-metric__value" id="calc-total-repayment">₹3,08,25,137</span>
+              </div>
+            </div>
+
+            <div class="calc-ratio">
+              <div class="calc-ratio__bar" aria-hidden="true">
+                <span class="calc-ratio__principal" id="calc-bar-principal" style="width: 48%"></span>
+                <span class="calc-ratio__interest" id="calc-bar-interest" style="width: 52%"></span>
+              </div>
+              <div class="calc-ratio__legend">
+                <span><i class="dot dot--principal" aria-hidden="true"></i> Principal: <strong id="calc-pct-principal">48%</strong></span>
+                <span><i class="dot dot--interest" aria-hidden="true"></i> Total Interest: <strong id="calc-pct-interest">52%</strong></span>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer" role="note">
+              <strong>Illustrative Estimate Only:</strong> Calculations use standard reducing-balance EMI math for general planning. Actual eligibility, processing fees, and interest rates vary by lender; this does not constitute a bank loan offer.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -375,7 +536,7 @@
         <div class="about-grid">
           <div class="about-media reveal">
             <div class="about-media__frame">
-              <img src="assets/images/about-editorial-interior.jpg" alt="Sunlit modern luxury living room with warm limestone walls and walnut joinery" loading="lazy" width="1200" height="800">
+              <img src="assets/images/about-editorial-interior.jpg" alt="Sunlit modern luxury living room with warm limestone walls and walnut joinery" loading="lazy" decoding="async" width="1200" height="800">
             </div>
             <p class="about-media__caption">Architectural spaces chosen for natural light, honest materials, and quiet comfort.</p>
           </div>
@@ -828,6 +989,8 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#featured">Featured Residences</a></li>
             <li><a href="#properties">All Properties</a></li>
+            <li><a href="#neighbourhoods">Neighbourhoods</a></li>
+            <li><a href="#mortgage-calculator">EMI Calculator</a></li>
             <li><a href="#about">About Us</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#list-property">List Your Property</a></li>
@@ -864,6 +1027,40 @@
     </div>
   </footer>
 
+  <!-- Property Comparison Floating Tray -->
+  <div class="compare-tray" id="compare-tray" hidden aria-live="polite">
+    <div class="container compare-tray__inner">
+      <div class="compare-tray__info">
+        <span class="compare-tray__title">Compare Properties (<span id="compare-tray-count">0</span>/3)</span>
+        <div class="compare-tray__items" id="compare-tray-items"></div>
+      </div>
+      <div class="compare-tray__actions">
+        <button type="button" class="btn btn--outline-light btn--sm" id="compare-clear-btn">Clear</button>
+        <button type="button" class="btn btn--gold btn--sm" id="compare-open-btn">Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Comparison Modal -->
+  <div class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="compare-modal__dialog">
+      <div class="compare-modal__header">
+        <div>
+          <span class="eyebrow">Side-by-Side Evaluation</span>
+          <h2 id="compare-modal-title" class="compare-modal__title">Property Comparison</h2>
+        </div>
+        <button type="button" class="compare-modal__close" id="compare-modal-close" aria-label="Close comparison dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="compare-modal__body" id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="ui-toast" id="ui-toast" role="status" aria-live="polite" hidden></div>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="m18 15-6-6-6 6"/>
@@ -871,6 +1068,7 @@
   </button>
 
   <script src="js/properties.js"></script>
+  <script src="js/compare.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

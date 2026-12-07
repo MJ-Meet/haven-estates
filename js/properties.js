@@ -11,6 +11,65 @@
   'use strict';
 
   var FAVOURITES_KEY = 'haven_estates_favourites_v1';
+  var COMPARE_KEY = 'haven_estates_compare_v1';
+  var MAX_COMPARE = 3;
+
+  /**
+   * Replaceable demo contact configuration.
+   * Replace DEMO_WHATSAPP_NUMBER with a live E.164 WhatsApp business number
+   * (country code + digits, no '+' or spaces) when deploying for a real client.
+   */
+  var DEMO_WHATSAPP_NUMBER = '917940000000';
+  var SITE_BASE_URL = 'https://mj-meet.github.io/haven-estates/';
+
+  /**
+   * 6 illustrative Ahmedabad neighbourhood guides (demo portfolio content).
+   * Descriptions are qualitative and do not represent live market metrics.
+   */
+  var NEIGHBOURHOODS = [
+    {
+      name: 'Bodakdev',
+      tagline: 'Leafy Bungalows & Lifestyle Boulevards',
+      description: 'Known in west Ahmedabad for quiet tree-lined lanes, private villas, and easy access to cafés and cultural spaces along Sindhu Bhavan Road.',
+      highlights: ['Courtyard Villas', 'Dining & Cafés', 'Quiet Lanes'],
+      image: 'assets/images/prop-01.jpg'
+    },
+    {
+      name: 'Satellite',
+      tagline: 'Established Central Residential Charm',
+      description: 'An established residential heartland blending calm apartment communities, shaded neighbourhood parks, and everyday urban convenience.',
+      highlights: ['Family Residences', 'Community Parks', 'Central Access'],
+      image: 'assets/images/prop-03.jpg'
+    },
+    {
+      name: 'Thaltej',
+      tagline: 'Elevated Living & Contemporary Estates',
+      description: 'Favoured for modern high-rise penthouses and architectural independent homes offering serene west-side connectivity.',
+      highlights: ['Sky Penthouses', 'Modern Bungalows', 'SG Corridor'],
+      image: 'assets/images/prop-02.jpg'
+    },
+    {
+      name: 'Prahlad Nagar',
+      tagline: 'Corporate Suites & Urban Workspaces',
+      description: 'Ahmedabad’s prominent business corridor pairing Grade-A commercial floorplates with walkable dining and landscaped gardens.',
+      highlights: ['Grade-A Offices', 'Corporate Road', 'Executive Suites'],
+      image: 'assets/images/prop-05.jpg'
+    },
+    {
+      name: 'South Bopal',
+      tagline: 'Planned Communities & Open Podiums',
+      description: 'A thoughtfully organized residential zone popular with families seeking contemporary apartment layouts and vehicle-free community courts.',
+      highlights: ['Podium Living', 'Planned Avenues', 'Family Friendly'],
+      image: 'assets/images/prop-07.jpg'
+    },
+    {
+      name: 'Shela',
+      tagline: 'Calm Green Groves & Emerging Enclaves',
+      description: 'A peaceful western pocket prized for low-density green campuses, lakeside promenades, and relaxed modern apartment living.',
+      highlights: ['Green Courtyards', 'Calm Enclaves', 'Modern Rentals'],
+      image: 'assets/images/prop-08.jpg'
+    }
+  ];
 
   /**
    * 12 unique fictional Ahmedabad demonstration properties.
@@ -83,10 +142,10 @@
         'Rainwater Harvesting'
       ],
       nearbyLandmarks: [
-        { name: 'Sindhu Bhavan Road Dining Corridor (Sample)', distance: '1.4 km' },
-        { name: 'SG Highway Business Belt (Sample)', distance: '1.9 km' },
-        { name: 'Bodakdev Garden & Walking Track (Sample)', distance: '0.6 km' },
-        { name: 'Leading International School (Sample)', distance: '2.5 km' }
+        { name: 'Sindhu Bhavan Road Dining Corridor (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'SG Highway Business Belt (Sample)', distance: 'Nearby corridor (Illustrative)' },
+        { name: 'Bodakdev Garden & Walking Track (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'Leading International School (Sample)', distance: 'Local catchment (Illustrative)' }
       ]
     },
     {
@@ -154,10 +213,10 @@
         '3 Covered Parking Bays'
       ],
       nearbyLandmarks: [
-        { name: 'Thaltej Cross Road Metro Station (Sample)', distance: '1.2 km' },
-        { name: 'Acropolis & SG Highway Retail (Sample)', distance: '1.6 km' },
-        { name: 'Multi-Specialty Medical Centre (Sample)', distance: '2.1 km' },
-        { name: 'Sardar Patel Ring Road Access (Sample)', distance: '2.8 km' }
+        { name: 'Thaltej Cross Road Metro Station (Sample)', distance: 'Nearby transit (Illustrative)' },
+        { name: 'Acropolis & SG Highway Retail (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Multi-Specialty Medical Centre (Sample)', distance: 'Accessible route (Illustrative)' },
+        { name: 'Sardar Patel Ring Road Access (Sample)', distance: 'Direct connector (Illustrative)' }
       ]
     },
     {
@@ -223,10 +282,10 @@
         'High-Speed Elevators'
       ],
       nearbyLandmarks: [
-        { name: 'Jodhpur Cross Road (Sample)', distance: '0.8 km' },
-        { name: 'Prahlad Nagar Corporate Hub (Sample)', distance: '1.7 km' },
-        { name: 'Satellite Community Park (Sample)', distance: '0.4 km' },
-        { name: 'Premier CBSE School Campus (Sample)', distance: '1.5 km' }
+        { name: 'Jodhpur Cross Road (Sample)', distance: 'Nearby junction (Illustrative)' },
+        { name: 'Prahlad Nagar Corporate Hub (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Satellite Community Park (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'Premier CBSE School Campus (Sample)', distance: 'Local catchment (Illustrative)' }
       ]
     },
     {
@@ -293,10 +352,10 @@
         'Full Generator Backup'
       ],
       nearbyLandmarks: [
-        { name: 'Ambli-Bopal Road (Sample)', distance: '0.5 km' },
-        { name: 'Private Golf & Country Club (Sample)', distance: '3.2 km' },
-        { name: 'Sindhu Bhavan Road Cafés (Sample)', distance: '2.0 km' },
-        { name: 'SG Highway Junction (Sample)', distance: '2.7 km' }
+        { name: 'Ambli-Bopal Road (Sample)', distance: 'Immediate access (Illustrative)' },
+        { name: 'Private Golf & Country Club (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Sindhu Bhavan Road Cafés (Sample)', distance: 'Nearby corridor (Illustrative)' },
+        { name: 'SG Highway Junction (Sample)', distance: 'Direct route (Illustrative)' }
       ]
     },
     {
@@ -362,10 +421,10 @@
         'High-Speed Destination Lifts'
       ],
       nearbyLandmarks: [
-        { name: 'Prahlad Nagar Corporate Road (Sample)', distance: '0.2 km' },
-        { name: 'SG Highway BRTS Corridor (Sample)', distance: '0.7 km' },
-        { name: 'Business Boutique Hotel (Sample)', distance: '1.1 km' },
-        { name: 'IIM Road Cultural Hub (Sample)', distance: '3.6 km' }
+        { name: 'Prahlad Nagar Corporate Road (Sample)', distance: 'Immediate avenue (Illustrative)' },
+        { name: 'SG Highway BRTS Corridor (Sample)', distance: 'Nearby transit (Illustrative)' },
+        { name: 'Business Boutique Hotel (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'IIM Road Cultural Hub (Sample)', distance: 'Accessible zone (Illustrative)' }
       ]
     },
     {
@@ -431,10 +490,10 @@
         '2 Covered Car Parks'
       ],
       nearbyLandmarks: [
-        { name: 'Science City Road Avenue (Sample)', distance: '0.5 km' },
-        { name: 'Sola Civil & SG Highway (Sample)', distance: '2.3 km' },
-        { name: 'Zydus Hospital Corridor (Sample)', distance: '3.1 km' },
-        { name: 'Sardar Patel Ring Road (Sample)', distance: '1.8 km' }
+        { name: 'Science City Road Avenue (Sample)', distance: 'Immediate access (Illustrative)' },
+        { name: 'Sola Civil & SG Highway (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Zydus Hospital Corridor (Sample)', distance: 'Nearby zone (Illustrative)' },
+        { name: 'Sardar Patel Ring Road (Sample)', distance: 'Direct connector (Illustrative)' }
       ]
     },
     {
@@ -500,10 +559,10 @@
         'Solar Common Lighting'
       ],
       nearbyLandmarks: [
-        { name: 'Gala Gymkhana Road (Sample)', distance: '0.7 km' },
-        { name: 'Bopal-Ghuma Main Avenue (Sample)', distance: '1.1 km' },
-        { name: 'South Bopal Shopping Arcade (Sample)', distance: '0.5 km' },
-        { name: 'Ring Road Connectivity (Sample)', distance: '1.6 km' }
+        { name: 'Gala Gymkhana Road (Sample)', distance: 'Nearby avenue (Illustrative)' },
+        { name: 'Bopal-Ghuma Main Avenue (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'South Bopal Shopping Arcade (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'Ring Road Connectivity (Sample)', distance: 'Direct route (Illustrative)' }
       ]
     },
     {
@@ -569,10 +628,10 @@
         'Rainwater Harvesting'
       ],
       nearbyLandmarks: [
-        { name: 'Club O7 Road (Sample)', distance: '1.2 km' },
-        { name: 'Shela Lake Park (Sample)', distance: '0.9 km' },
-        { name: 'Shantipura Circle (Sample)', distance: '2.9 km' },
-        { name: 'South Bopal Retail Hub (Sample)', distance: '2.2 km' }
+        { name: 'Club O7 Road (Sample)', distance: 'Nearby corridor (Illustrative)' },
+        { name: 'Shela Lake Park (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'Shantipura Circle (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'South Bopal Retail Hub (Sample)', distance: 'Accessible zone (Illustrative)' }
       ]
     },
     {
@@ -638,10 +697,10 @@
         'CCTV Perimeter Coverage'
       ],
       nearbyLandmarks: [
-        { name: 'Hebatpur Road Avenue (Sample)', distance: '0.8 km' },
-        { name: 'Thaltej Lake Promenade (Sample)', distance: '1.4 km' },
-        { name: 'SG Highway Business District (Sample)', distance: '2.2 km' },
-        { name: 'Sterling & Zydus Corridor (Sample)', distance: '2.6 km' }
+        { name: 'Hebatpur Road Avenue (Sample)', distance: 'Nearby avenue (Illustrative)' },
+        { name: 'Thaltej Lake Promenade (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'SG Highway Business District (Sample)', distance: 'Accessible corridor (Illustrative)' },
+        { name: 'Sterling & Zydus Corridor (Sample)', distance: 'Local zone (Illustrative)' }
       ]
     },
     {
@@ -707,10 +766,10 @@
         'Concierge Services'
       ],
       nearbyLandmarks: [
-        { name: 'Sindhu Bhavan Boulevard (Sample)', distance: '0.2 km' },
-        { name: 'Ambli Garden Circle (Sample)', distance: '1.5 km' },
-        { name: 'Bodakdev Cultural Centre (Sample)', distance: '1.8 km' },
-        { name: 'SG Highway Access (Sample)', distance: '1.3 km' }
+        { name: 'Sindhu Bhavan Boulevard (Sample)', distance: 'Immediate avenue (Illustrative)' },
+        { name: 'Ambli Garden Circle (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Bodakdev Cultural Centre (Sample)', distance: 'Nearby zone (Illustrative)' },
+        { name: 'SG Highway Access (Sample)', distance: 'Direct connector (Illustrative)' }
       ]
     },
     {
@@ -776,10 +835,10 @@
         '24/7 Managed Security'
       ],
       nearbyLandmarks: [
-        { name: '100 Feet Anand Nagar Road (Sample)', distance: '0.3 km' },
-        { name: 'Prahlad Nagar Garden (Sample)', distance: '0.6 km' },
-        { name: 'SG Highway Expressway (Sample)', distance: '0.8 km' },
-        { name: 'Vastrapur Commercial Zone (Sample)', distance: '2.4 km' }
+        { name: '100 Feet Anand Nagar Road (Sample)', distance: 'Immediate corridor (Illustrative)' },
+        { name: 'Prahlad Nagar Garden (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'SG Highway Expressway (Sample)', distance: 'Nearby junction (Illustrative)' },
+        { name: 'Vastrapur Commercial Zone (Sample)', distance: 'Short drive (Illustrative)' }
       ]
     },
     {
@@ -845,10 +904,10 @@
         'Pet-Friendly Yard'
       ],
       nearbyLandmarks: [
-        { name: 'Ramdev Nagar Cross Road (Sample)', distance: '0.6 km' },
-        { name: 'ISRO Colony Green Belt (Sample)', distance: '1.0 km' },
-        { name: 'Shivranjani BRTS Station (Sample)', distance: '1.9 km' },
-        { name: 'Vastrapur Lake Park (Sample)', distance: '2.2 km' }
+        { name: 'Ramdev Nagar Cross Road (Sample)', distance: 'Nearby junction (Illustrative)' },
+        { name: 'ISRO Colony Green Belt (Sample)', distance: 'Walking area (Illustrative)' },
+        { name: 'Shivranjani BRTS Station (Sample)', distance: 'Short drive (Illustrative)' },
+        { name: 'Vastrapur Lake Park (Sample)', distance: 'Accessible zone (Illustrative)' }
       ]
     }
   ];
@@ -871,6 +930,19 @@
       return '₹' + (Number.isInteger(lac) ? lac : lac.toFixed(1)) + ' Lac';
     }
     return '₹' + num.toLocaleString('en-IN');
+  }
+
+  function formatExactINR(amount) {
+    var num = Math.round(Number(amount));
+    if (!Number.isFinite(num) || num < 0) return '₹0';
+    return '₹' + num.toLocaleString('en-IN');
+  }
+
+  function buildWhatsAppUrl(property) {
+    var msg = 'Hello Haven Estates (Demo), I would like to enquire about "' +
+      property.title + '" in ' + property.location +
+      ' (' + (property.priceDisplay || formatINR(property.price, property.listingType)) + '). [Demo Enquiry]';
+    return 'https://wa.me/' + DEMO_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   }
 
   function getPropertyById(id) {
@@ -932,6 +1004,59 @@
     return { active: active, favourites: favs };
   }
 
+  function getCompareList() {
+    try {
+      var raw = global.localStorage.getItem(COMPARE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (id) {
+        return Boolean(getPropertyById(id));
+      }).slice(0, MAX_COMPARE);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCompareList(ids) {
+    try {
+      global.localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
+    } catch (e) {
+      // Fail gracefully if storage is restricted
+    }
+  }
+
+  function isCompared(id) {
+    return getCompareList().indexOf(id) !== -1;
+  }
+
+  function toggleCompare(id) {
+    var list = getCompareList();
+    var idx = list.indexOf(id);
+    if (idx !== -1) {
+      list.splice(idx, 1);
+      saveCompareList(list);
+      return { active: false, limitReached: false, list: list };
+    }
+    if (list.length >= MAX_COMPARE) {
+      return { active: false, limitReached: true, list: list };
+    }
+    list.push(id);
+    saveCompareList(list);
+    return { active: true, limitReached: false, list: list };
+  }
+
+  function removeFromCompare(id) {
+    var list = getCompareList().filter(function (item) { return item !== id; });
+    saveCompareList(list);
+    return list;
+  }
+
+  function clearCompare() {
+    saveCompareList([]);
+    return [];
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -948,6 +1073,7 @@
     var opts = options || {};
     var detailBase = opts.detailBase || 'property.html';
     var saved = isFavourite(property.id);
+    var compared = isCompared(property.id);
     var detailUrl = detailBase + '?id=' + encodeURIComponent(property.id);
     var priceText = property.priceDisplay || formatINR(property.price, property.listingType);
     var bedsText = property.bedrooms > 0 ? property.bedrooms + ' Beds' : (property.bedroomsLabel || 'Commercial');
@@ -956,7 +1082,7 @@
       '<article class="property-card" data-property-id="' + escapeHtml(property.id) + '">' +
         '<div class="property-card__media">' +
           '<a href="' + detailUrl + '" class="property-card__image-link" aria-label="View details for ' + escapeHtml(property.title) + '">' +
-            '<img src="' + escapeHtml(property.image) + '" alt="' + escapeHtml(property.imageAlt) + '" loading="lazy" width="600" height="400">' +
+            '<img src="' + escapeHtml(property.image) + '" alt="' + escapeHtml(property.imageAlt) + '" loading="lazy" decoding="async" width="600" height="400">' +
           '</a>' +
           '<div class="property-card__badges">' +
             '<span class="badge badge--' + property.listingType.toLowerCase() + '">' + escapeHtml(property.listingType) + '</span>' +
@@ -1009,12 +1135,21 @@
             '</li>' +
           '</ul>' +
           '<div class="property-card__footer">' +
-            '<a href="' + detailUrl + '" class="btn btn--outline btn--full">' +
+            '<a href="' + detailUrl + '" class="btn btn--outline">' +
               '<span>View Property</span>' +
               '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
                 '<path d="M5 12h14m-6-6 6 6-6 6"/>' +
               '</svg>' +
             '</a>' +
+            '<button type="button" class="btn btn--compare' + (compared ? ' is-active' : '') + '" ' +
+              'data-compare-id="' + escapeHtml(property.id) + '" ' +
+              'aria-pressed="' + (compared ? 'true' : 'false') + '" ' +
+              'aria-label="' + (compared ? 'Remove ' : 'Add ') + escapeHtml(property.title) + ' to comparison">' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+                '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' +
+              '</svg>' +
+              '<span>' + (compared ? 'Compared' : 'Compare') + '</span>' +
+            '</button>' +
           '</div>' +
         '</div>' +
       '</article>'
@@ -1024,12 +1159,23 @@
   global.HAVEN_PROPERTIES = HAVEN_PROPERTIES;
   global.HavenData = {
     properties: HAVEN_PROPERTIES,
+    neighbourhoods: NEIGHBOURHOODS,
+    DEMO_WHATSAPP_NUMBER: DEMO_WHATSAPP_NUMBER,
+    SITE_BASE_URL: SITE_BASE_URL,
+    MAX_COMPARE: MAX_COMPARE,
     formatINR: formatINR,
+    formatExactINR: formatExactINR,
+    buildWhatsAppUrl: buildWhatsAppUrl,
     getPropertyById: getPropertyById,
     getUniqueLocations: getUniqueLocations,
     getFavourites: getFavourites,
     isFavourite: isFavourite,
     toggleFavourite: toggleFavourite,
+    getCompareList: getCompareList,
+    isCompared: isCompared,
+    toggleCompare: toggleCompare,
+    removeFromCompare: removeFromCompare,
+    clearCompare: clearCompare,
     renderPropertyCard: renderPropertyCard,
     escapeHtml: escapeHtml
   };
