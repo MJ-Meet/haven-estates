@@ -1,0 +1,1036 @@
+/**
+ * HAVEN ESTATES — Demo Property Catalogue & Shared Utilities
+ * ---------------------------------------------------------------------------
+ * IMPORTANT: All property listings, prices, specifications, and nearby
+ * landmarks in this file are FICTIONAL DEMONSTRATION DATA created strictly
+ * for portfolio display. They do not represent actual properties available
+ * for sale or rent.
+ */
+
+(function (global) {
+  'use strict';
+
+  var FAVOURITES_KEY = 'haven_estates_favourites_v1';
+
+  /**
+   * 12 unique fictional Ahmedabad demonstration properties.
+   * Each listing uses a distinct primary photograph (prop-01.jpg .. prop-12.jpg)
+   * and a curated 4-image architectural gallery.
+   */
+  var HAVEN_PROPERTIES = [
+    {
+      id: 'he-01',
+      title: 'The Courtyard Villa',
+      location: 'Bodakdev, Ahmedabad',
+      areaTag: 'Bodakdev',
+      listingType: 'Buy',
+      propertyType: 'Villa',
+      price: 64000000,
+      priceDisplay: '₹6.40 Cr',
+      bedrooms: 5,
+      bedroomsLabel: '5 Beds',
+      bathrooms: 6,
+      areaSqFt: 5200,
+      featured: true,
+      listedDate: '2026-11-28',
+      furnishing: 'Semi-Furnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-01.jpg',
+      imageAlt: 'Exterior of The Courtyard Villa featuring sandstone facade and plunge pool',
+      gallery: [
+        {
+          src: 'assets/images/prop-01.jpg',
+          alt: 'Exterior view of The Courtyard Villa with shaded verandah and plunge pool',
+          caption: 'Main courtyard elevation and private plunge pool'
+        },
+        {
+          src: 'assets/images/gal-01.jpg',
+          alt: 'Sunlit primary bedroom suite opening to landscaped terrace',
+          caption: 'Sunlit primary suite with private balcony outlook'
+        },
+        {
+          src: 'assets/images/gal-02.jpg',
+          alt: 'Designer architectural kitchen with fluted oak island and marble counters',
+          caption: 'Bespoke kitchen with honed stone island'
+        },
+        {
+          src: 'assets/images/gal-07.jpg',
+          alt: 'Private landscaped courtyard garden with mature tropical foliage',
+          caption: 'Quiet north-facing garden court'
+        }
+      ],
+      summary: 'A serene five-bedroom courtyard residence defined by natural sandstone walls, shaded verandahs, and a tranquil private plunge pool.',
+      description: [
+        'Designed around a central planted court in quiet Bodakdev, The Courtyard Villa balances generous entertaining volumes with intimate family retreats. Deep cantilevered overhangs temper the Ahmedabad afternoon sun while drawing natural cross-ventilation through every level.',
+        'The ground level unfolds across a formal living lounge, a sculpted stone dining room, and a bespoke kitchen anchored by warm white oak joinery. Sliding architectural glazing connects the interior seamlessly to a private plunge pool and mature frangipani garden.',
+        'Upstairs, five en-suite bedrooms enjoy shaded terrace decks, custom walk-in wardrobes, and quiet garden aspects. Presented here as an illustrative flagship residence showcasing modern tropical architecture.'
+      ],
+      highlights: [
+        'Central landscaped courtyard with passive cooling orientation',
+        'Private temperature-controlled plunge pool and timber deck',
+        'Italian travertine and Burmese teak interior finishes',
+        'Private home office, family lounge, and staff quarters',
+        'Covered parking for three vehicles with EV charging readiness'
+      ],
+      amenities: [
+        'Private Plunge Pool',
+        'Landscaped Courtyard',
+        'Home Automation Ready',
+        'Solar Rooftop Provision',
+        'EV Charging Point',
+        'Staff Quarters',
+        '24/7 Perimeter Security',
+        'Rainwater Harvesting'
+      ],
+      nearbyLandmarks: [
+        { name: 'Sindhu Bhavan Road Dining Corridor (Sample)', distance: '1.4 km' },
+        { name: 'SG Highway Business Belt (Sample)', distance: '1.9 km' },
+        { name: 'Bodakdev Garden & Walking Track (Sample)', distance: '0.6 km' },
+        { name: 'Leading International School (Sample)', distance: '2.5 km' }
+      ]
+    },
+    {
+      id: 'he-02',
+      title: 'Aurelia Sky Penthouse',
+      location: 'Thaltej, Ahmedabad',
+      areaTag: 'Thaltej',
+      listingType: 'Buy',
+      propertyType: 'Penthouse',
+      price: 42500000,
+      priceDisplay: '₹4.25 Cr',
+      bedrooms: 4,
+      bedroomsLabel: '4 Beds',
+      bathrooms: 5,
+      areaSqFt: 4150,
+      featured: true,
+      listedDate: '2026-11-24',
+      furnishing: 'Fully Furnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-02.jpg',
+      imageAlt: 'Aurelia Sky Penthouse rooftop terrace overlooking sunset skyline',
+      gallery: [
+        {
+          src: 'assets/images/prop-02.jpg',
+          alt: 'Rooftop terrace of Aurelia Sky Penthouse at golden hour',
+          caption: 'Private sky terrace and outdoor dining pavilion'
+        },
+        {
+          src: 'assets/images/gal-04.jpg',
+          alt: 'Sunset sky-deck lounge with pergola and warm lanterns',
+          caption: 'Evening lounge under a timber pergola'
+        },
+        {
+          src: 'assets/images/gal-06.jpg',
+          alt: 'Double-height luxury dining room with honed stone table',
+          caption: 'Formal dining salon with double-height glazing'
+        },
+        {
+          src: 'assets/images/gal-03.jpg',
+          alt: 'Primary bedroom suite with walnut headboard and terrace access',
+          caption: 'Primary suite opening to west-facing terrace'
+        }
+      ],
+      summary: 'An elevated four-bedroom sky penthouse crowning a low-density Thaltej tower with wraparound sunset terraces and panoramic views.',
+      description: [
+        'Occupying the entire top plate of an intimate residential tower in Thaltej, Aurelia Sky Penthouse pairs lofty architectural proportions with effortless indoor-outdoor living.',
+        'A private lift lobby opens directly into a sunlit living and dining gallery framed by floor-to-ceiling acoustic glass. The adjoining wraparound sky terrace features a shaded teak pergola, landscaped planters, and ample room for sunset gatherings.',
+        'Four quiet bedroom suites, a sculptural kitchen, and dedicated utility spaces ensure complete everyday comfort in a calm, elevated setting.'
+      ],
+      highlights: [
+        'Private elevator foyer with biometric access control',
+        '1,250 sq. ft. landscaped wraparound rooftop sky deck',
+        'Double-glazed acoustic windows with heat-reflective tint',
+        'Custom walnut millwork and concealed VRV climate system',
+        'Three reserved basement parking bays'
+      ],
+      amenities: [
+        'Private Sky Terrace',
+        'Direct Lift Access',
+        'Resident Wellness Studio',
+        'Concierge Lobby',
+        'VRV Air Conditioning',
+        'Power Backup',
+        'Visitor Lounge',
+        '3 Covered Parking Bays'
+      ],
+      nearbyLandmarks: [
+        { name: 'Thaltej Cross Road Metro Station (Sample)', distance: '1.2 km' },
+        { name: 'Acropolis & SG Highway Retail (Sample)', distance: '1.6 km' },
+        { name: 'Multi-Specialty Medical Centre (Sample)', distance: '2.1 km' },
+        { name: 'Sardar Patel Ring Road Access (Sample)', distance: '2.8 km' }
+      ]
+    },
+    {
+      id: 'he-03',
+      title: 'Veranda Park Residences',
+      location: 'Satellite, Ahmedabad',
+      areaTag: 'Satellite',
+      listingType: 'Buy',
+      propertyType: 'Apartment',
+      price: 18500000,
+      priceDisplay: '₹1.85 Cr',
+      bedrooms: 3,
+      bedroomsLabel: '3 Beds',
+      bathrooms: 3,
+      areaSqFt: 2340,
+      featured: true,
+      listedDate: '2026-11-19',
+      furnishing: 'Unfurnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-03.jpg',
+      imageAlt: 'Veranda Park Residences luxury apartment facade with planted balconies',
+      gallery: [
+        {
+          src: 'assets/images/prop-03.jpg',
+          alt: 'Exterior architectural facade of Veranda Park Residences',
+          caption: 'Cantilevered green balconies in golden hour light'
+        },
+        {
+          src: 'assets/images/gal-08.jpg',
+          alt: 'Sunlit apartment living and dining room with wide balcony doors',
+          caption: 'Corner living room flooded with natural light'
+        },
+        {
+          src: 'assets/images/gal-02.jpg',
+          alt: 'Modern open kitchen with fluted timber cabinetry',
+          caption: 'Efficient gourmet kitchen with utility balcony'
+        },
+        {
+          src: 'assets/images/gal-09.jpg',
+          alt: 'Minimalist bedroom with warm plaster walls and soft linen',
+          caption: 'Quiet secondary bedroom overlooking tree canopy'
+        }
+      ],
+      summary: 'A thoughtfully proportioned three-bedroom corner apartment featuring deep planted verandahs overlooking mature Satellite avenues.',
+      description: [
+        'Positioned along a tree-lined residential pocket of Satellite, Veranda Park Residences brings the generosity of bungalow verandahs to vertical apartment living.',
+        'Only two residences share each floor, providing three-sided daylight and natural airflow throughout the living room, dining alcove, and kitchen. Deep covered balconies act as outdoor living rooms shaded from midday glare.',
+        'Ideal for families seeking a refined, low-density residential address close to established schools, parks, and everyday conveniences.'
+      ],
+      highlights: [
+        'Low-density floorplate with only two apartments per level',
+        'Deep planted verandah connected to main living area',
+        'Three well-proportioned bedrooms with attached baths',
+        'Separate dry and wet kitchen utility zones',
+        'Quiet tree-canopy views from every primary room'
+      ],
+      amenities: [
+        'Landscaped Central Lawn',
+        'Fitness Pavilion',
+        'Children’s Play Court',
+        '2 Covered Car Parks',
+        'CCTV & Video Door Entry',
+        'High-Speed Elevators'
+      ],
+      nearbyLandmarks: [
+        { name: 'Jodhpur Cross Road (Sample)', distance: '0.8 km' },
+        { name: 'Prahlad Nagar Corporate Hub (Sample)', distance: '1.7 km' },
+        { name: 'Satellite Community Park (Sample)', distance: '0.4 km' },
+        { name: 'Premier CBSE School Campus (Sample)', distance: '1.5 km' }
+      ]
+    },
+    {
+      id: 'he-04',
+      title: 'The Banyan Independent House',
+      location: 'Ambli, Bodakdev, Ahmedabad',
+      areaTag: 'Bodakdev',
+      listingType: 'Buy',
+      propertyType: 'Independent House',
+      price: 89000000,
+      priceDisplay: '₹8.90 Cr',
+      bedrooms: 5,
+      bedroomsLabel: '5 Beds',
+      bathrooms: 6,
+      areaSqFt: 6400,
+      featured: true,
+      listedDate: '2026-11-15',
+      furnishing: 'Semi-Furnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-04.jpg',
+      imageAlt: 'The Banyan Independent House set behind mature shade trees with stone driveway',
+      gallery: [
+        {
+          src: 'assets/images/prop-04.jpg',
+          alt: 'Facade and manicured lawn of The Banyan Independent House',
+          caption: 'Private gated approach lined with shade trees'
+        },
+        {
+          src: 'assets/images/gal-07.jpg',
+          alt: 'Courtyard garden and water reflection terrace',
+          caption: 'Expansive private lawn and garden sit-out'
+        },
+        {
+          src: 'assets/images/gal-05.jpg',
+          alt: 'Limestone master bathroom with freestanding stone soaking tub',
+          caption: 'Spa-inspired primary bath suite'
+        },
+        {
+          src: 'assets/images/gal-06.jpg',
+          alt: 'Double-height dining gallery with bespoke lighting',
+          caption: 'Formal dining pavilion overlooking the lawn'
+        }
+      ],
+      summary: 'An expansive freehold independent bungalow set within a private tree-canopied plot along the prestigious Ambli-Bopal corridor.',
+      description: [
+        'Set well back from a tranquil avenue in Ambli, Bodakdev, The Banyan Independent House offers rare privacy across 6,400 sq. ft. of refined architectural space.',
+        'Slatted Burma teak screens filter morning light across a double-height entry gallery, leading into formal and informal living rooms that open directly onto an expansive emerald lawn.',
+        'Crafted for multi-generational living, the layout includes a ground-floor senior-friendly suite, four upper-level bedrooms, a media lounge, and discrete service quarters.'
+      ],
+      highlights: [
+        'Generous freehold corner plot with mature shade trees',
+        'Ground-floor guest and elder-friendly suite',
+        'Private landscaped lawn suitable for outdoor receptions',
+        'Dedicated media lounge and library study',
+        'Four-car sheltered driveway and security pavilion'
+      ],
+      amenities: [
+        'Private Lawn & Gazebo',
+        'Home Theatre Room',
+        'Modular European Kitchen',
+        '4-Car Covered Garage',
+        'Solar Water Heating',
+        'Security Guard Cabin',
+        'Full Generator Backup'
+      ],
+      nearbyLandmarks: [
+        { name: 'Ambli-Bopal Road (Sample)', distance: '0.5 km' },
+        { name: 'Private Golf & Country Club (Sample)', distance: '3.2 km' },
+        { name: 'Sindhu Bhavan Road Cafés (Sample)', distance: '2.0 km' },
+        { name: 'SG Highway Junction (Sample)', distance: '2.7 km' }
+      ]
+    },
+    {
+      id: 'he-05',
+      title: 'Monolith Executive Suite',
+      location: 'Prahlad Nagar, Ahmedabad',
+      areaTag: 'Prahlad Nagar',
+      listingType: 'Rent',
+      propertyType: 'Commercial',
+      price: 165000,
+      priceDisplay: '₹1,65,000 / mo',
+      bedrooms: 0,
+      bedroomsLabel: '4 Cabins',
+      bathrooms: 2,
+      areaSqFt: 2850,
+      featured: true,
+      listedDate: '2026-11-10',
+      furnishing: 'Fully Furnished',
+      possession: 'Immediate Lease',
+      image: 'assets/images/prop-05.jpg',
+      imageAlt: 'Monolith Executive Suite modern glass and limestone commercial tower entrance',
+      gallery: [
+        {
+          src: 'assets/images/prop-05.jpg',
+          alt: 'Contemporary glass and stone facade of Monolith Business Centre',
+          caption: 'Grade-A commercial tower plaza in Prahlad Nagar'
+        },
+        {
+          src: 'assets/images/gal-10.jpg',
+          alt: 'Executive boardroom with oak conference table and glass partitions',
+          caption: '12-seat architectural boardroom'
+        },
+        {
+          src: 'assets/images/gal-11.jpg',
+          alt: 'Open collaborative workspace with acoustic timber ceiling',
+          caption: 'Daylit collaborative studio zone'
+        },
+        {
+          src: 'assets/images/gal-12.jpg',
+          alt: 'Minimalist commercial reception lobby in travertine and bronze',
+          caption: 'Private visitor reception and waiting lounge'
+        }
+      ],
+      summary: 'A turnkey Grade-A boutique office suite in Prahlad Nagar designed for architecture practices, wealth advisory firms, or executive teams.',
+      description: [
+        'Positioned in the heart of Prahlad Nagar’s commercial district, Monolith Executive Suite delivers a composed, design-forward workplace ready for immediate occupation.',
+        'The 2,850 sq. ft. floorplate accommodates a travertine reception lounge, four acoustically treated glass cabins, a 12-seat boardroom, and 18 open ergonomic workstations bathed in natural north light.',
+        'High-capacity server provisioning, central chilled-water HVAC, and three reserved basement parking bays support seamless daily operations.'
+      ],
+      highlights: [
+        'Four private director cabins plus 12-seat conference room',
+        'Acoustic timber ceiling and low-glare architectural lighting',
+        'Dedicated pantry lounge and server utility room',
+        '100% DG power backup and dual-ISP fibre readiness',
+        'Three reserved covered parking spaces'
+      ],
+      amenities: [
+        'Central HVAC',
+        '24/7 Access & Security',
+        'Visitor Concierge Desk',
+        '100% Power Backup',
+        '3 Reserved Parking Bays',
+        'High-Speed Destination Lifts'
+      ],
+      nearbyLandmarks: [
+        { name: 'Prahlad Nagar Corporate Road (Sample)', distance: '0.2 km' },
+        { name: 'SG Highway BRTS Corridor (Sample)', distance: '0.7 km' },
+        { name: 'Business Boutique Hotel (Sample)', distance: '1.1 km' },
+        { name: 'IIM Road Cultural Hub (Sample)', distance: '3.6 km' }
+      ]
+    },
+    {
+      id: 'he-06',
+      title: 'Solstice Garden Duplex',
+      location: 'Science City, Ahmedabad',
+      areaTag: 'Science City',
+      listingType: 'Rent',
+      propertyType: 'Villa',
+      price: 110000,
+      priceDisplay: '₹1,10,000 / mo',
+      bedrooms: 4,
+      bedroomsLabel: '4 Beds',
+      bathrooms: 4,
+      areaSqFt: 3450,
+      featured: true,
+      listedDate: '2026-11-05',
+      furnishing: 'Fully Furnished',
+      possession: 'Immediate Lease',
+      image: 'assets/images/prop-06.jpg',
+      imageAlt: 'Solstice Garden Duplex modern villa exterior with manicured lawn',
+      gallery: [
+        {
+          src: 'assets/images/prop-06.jpg',
+          alt: 'Exterior view of Solstice Garden Duplex with private lawn',
+          caption: 'Contemporary concrete-and-timber duplex elevation'
+        },
+        {
+          src: 'assets/images/gal-01.jpg',
+          alt: 'Bright minimalist bedroom suite overlooking garden',
+          caption: 'Furnished guest bedroom overlooking private garden'
+        },
+        {
+          src: 'assets/images/gal-03.jpg',
+          alt: 'Primary bedroom suite with warm timber accents',
+          caption: 'Upper-level master suite with balcony'
+        },
+        {
+          src: 'assets/images/gal-05.jpg',
+          alt: 'Modern limestone bathroom with natural light',
+          caption: 'Clean, contemporary en-suite bath'
+        }
+      ],
+      summary: 'A fully furnished four-bedroom garden duplex available for long-term residential lease within a tranquil gated enclave near Science City.',
+      description: [
+        'Designed for families or relocating executives seeking calm residential living without compromising urban access, Solstice Garden Duplex offers the footprint and independence of a private home.',
+        'Thoughtfully curated furnishings in natural linen, oak, and matte stone create an inviting turnkey atmosphere from day one. The double-height living area looks directly onto an enclosed side garden.',
+        'Located inside a quiet, tree-lined gated community with clubhouse facilities, walking loops, and responsive estate management.'
+      ],
+      highlights: [
+        'Turnkey custom furnishings and appliances included',
+        'Private fenced side lawn and covered patio deck',
+        'Spacious family lounge on the upper landing',
+        'Gated community with tree-lined internal streets',
+        'Dual shaded car parking bays'
+      ],
+      amenities: [
+        'Gated Community',
+        'Clubhouse & Pool Access',
+        'Private Garden Deck',
+        'Fully Equipped Kitchen',
+        '24/7 Security',
+        '2 Covered Car Parks'
+      ],
+      nearbyLandmarks: [
+        { name: 'Science City Road Avenue (Sample)', distance: '0.5 km' },
+        { name: 'Sola Civil & SG Highway (Sample)', distance: '2.3 km' },
+        { name: 'Zydus Hospital Corridor (Sample)', distance: '3.1 km' },
+        { name: 'Sardar Patel Ring Road (Sample)', distance: '1.8 km' }
+      ]
+    },
+    {
+      id: 'he-07',
+      title: 'Canopy Terrace Apartment',
+      location: 'South Bopal, Ahmedabad',
+      areaTag: 'South Bopal',
+      listingType: 'Buy',
+      propertyType: 'Apartment',
+      price: 9800000,
+      priceDisplay: '₹98 Lac',
+      bedrooms: 3,
+      bedroomsLabel: '3 Beds',
+      bathrooms: 3,
+      areaSqFt: 1890,
+      featured: false,
+      listedDate: '2026-10-29',
+      furnishing: 'Unfurnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-07.jpg',
+      imageAlt: 'Canopy Terrace Apartment warm sandstone exterior and manicured entry court',
+      gallery: [
+        {
+          src: 'assets/images/prop-07.jpg',
+          alt: 'Modern apartment facade with warm sand stone cladding',
+          caption: 'Warm architectural facade in South Bopal'
+        },
+        {
+          src: 'assets/images/gal-08.jpg',
+          alt: 'Open-plan living and dining space with balcony access',
+          caption: 'Efficient cross-ventilated living zone'
+        },
+        {
+          src: 'assets/images/gal-09.jpg',
+          alt: 'Calm secondary bedroom with minimalist styling',
+          caption: 'Bright bedroom with full-height window'
+        },
+        {
+          src: 'assets/images/gal-02.jpg',
+          alt: 'Clean modern kitchen counter and storage cabinetry',
+          caption: 'Illustrative modular kitchen layout'
+        }
+      ],
+      summary: 'A bright three-bedroom residence in South Bopal featuring an expansive sit-out terrace, thoughtful storage, and calm garden views.',
+      description: [
+        'Set within one of South Bopal’s well-planned residential neighbourhoods, Canopy Terrace Apartment maximizes usable space with zero wasted corridors.',
+        'Wide sliding doors connect the living room to a breezy sit-out deck overlooking landscaped community courts. Every bedroom is proportioned comfortably for full wardrobes and study nooks.',
+        'This demonstration listing illustrates accessible contemporary design paired with strong community amenities.'
+      ],
+      highlights: [
+        'Zero-corridor efficient 1,890 sq. ft. floorplan',
+        'Overlooks vehicle-free central landscaped podium',
+        'Vastu-aligned east-facing entrance',
+        'Dedicated wash yard and storage alcove',
+        'Two allotted basement parking bays'
+      ],
+      amenities: [
+        'Vehicle-Free Podium Garden',
+        'Indoor Games & Library',
+        'Gymnasium',
+        '2 Basement Parkings',
+        'Intercom & CCTV',
+        'Solar Common Lighting'
+      ],
+      nearbyLandmarks: [
+        { name: 'Gala Gymkhana Road (Sample)', distance: '0.7 km' },
+        { name: 'Bopal-Ghuma Main Avenue (Sample)', distance: '1.1 km' },
+        { name: 'South Bopal Shopping Arcade (Sample)', distance: '0.5 km' },
+        { name: 'Ring Road Connectivity (Sample)', distance: '1.6 km' }
+      ]
+    },
+    {
+      id: 'he-08',
+      title: 'Serene Grove Residence',
+      location: 'Shela, Ahmedabad',
+      areaTag: 'Shela',
+      listingType: 'Rent',
+      propertyType: 'Apartment',
+      price: 42000,
+      priceDisplay: '₹42,000 / mo',
+      bedrooms: 2,
+      bedroomsLabel: '2 Beds',
+      bathrooms: 2,
+      areaSqFt: 1420,
+      featured: false,
+      listedDate: '2026-10-22',
+      furnishing: 'Semi-Furnished',
+      possession: 'Immediate Lease',
+      image: 'assets/images/prop-08.jpg',
+      imageAlt: 'Serene Grove Residence low-rise apartment surrounded by lush green gardens',
+      gallery: [
+        {
+          src: 'assets/images/prop-08.jpg',
+          alt: 'Low-rise apartment architecture with landscaped green courtyard',
+          caption: 'Green courtyard setting in Shela'
+        },
+        {
+          src: 'assets/images/gal-08.jpg',
+          alt: 'Sunlit living room interior with natural finishes',
+          caption: 'Airy living and dining lounge'
+        },
+        {
+          src: 'assets/images/gal-09.jpg',
+          alt: 'Cozy furnished bedroom with neutral palette',
+          caption: 'Calm bedroom with built-in wardrobes'
+        },
+        {
+          src: 'assets/images/gal-05.jpg',
+          alt: 'Modern bathroom with clean stone finishes',
+          caption: 'Contemporary bath fittings'
+        }
+      ],
+      summary: 'A quiet, semi-furnished two-bedroom apartment surrounded by green walking paths in emerging Shela, ideal for young professionals.',
+      description: [
+        'Offering a calm retreat away from city traffic, Serene Grove Residence sits inside a leafy low-rise development in Shela.',
+        'The residence includes modular kitchen cabinetry, inverter air conditioning in both bedrooms, built-in wardrobes, and a sunny balcony facing mature trees.',
+        'Well suited for couples or solo professionals prioritizing clean design, quiet surroundings, and straightforward lease terms.'
+      ],
+      highlights: [
+        'Fitted modular kitchen, wardrobes, and AC units',
+        'Balcony overlooking central green grove',
+        'Low-density building with quiet neighbours',
+        'Dedicated covered car and two-wheeler parking',
+        'Walking track and community reading lounge'
+      ],
+      amenities: [
+        'Landscaped Walking Track',
+        'Community Lounge',
+        'Covered Parking',
+        '24/7 Security',
+        'Power Backup for Common Areas',
+        'Rainwater Harvesting'
+      ],
+      nearbyLandmarks: [
+        { name: 'Club O7 Road (Sample)', distance: '1.2 km' },
+        { name: 'Shela Lake Park (Sample)', distance: '0.9 km' },
+        { name: 'Shantipura Circle (Sample)', distance: '2.9 km' },
+        { name: 'South Bopal Retail Hub (Sample)', distance: '2.2 km' }
+      ]
+    },
+    {
+      id: 'he-09',
+      title: 'The Limestone Bungalow',
+      location: 'Thaltej, Ahmedabad',
+      areaTag: 'Thaltej',
+      listingType: 'Buy',
+      propertyType: 'Independent House',
+      price: 51500000,
+      priceDisplay: '₹5.15 Cr',
+      bedrooms: 4,
+      bedroomsLabel: '4 Beds',
+      bathrooms: 4,
+      areaSqFt: 4300,
+      featured: false,
+      listedDate: '2026-10-16',
+      furnishing: 'Semi-Furnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-09.jpg',
+      imageAlt: 'The Limestone Bungalow exterior with vertical wooden louvers and water feature',
+      gallery: [
+        {
+          src: 'assets/images/prop-09.jpg',
+          alt: 'Evening facade of The Limestone Bungalow with warm architectural glow',
+          caption: 'Limestone facade and vertical timber privacy louvers'
+        },
+        {
+          src: 'assets/images/gal-07.jpg',
+          alt: 'Courtyard garden and quiet reflection basin',
+          caption: 'Tranquil rear courtyard garden'
+        },
+        {
+          src: 'assets/images/gal-01.jpg',
+          alt: 'Minimalist sunlit suite overlooking outdoor terrace',
+          caption: 'Spacious upper-level bedroom suite'
+        },
+        {
+          src: 'assets/images/gal-06.jpg',
+          alt: 'Refined dining space with natural stone table',
+          caption: 'Sunlit dining pavilion'
+        }
+      ],
+      summary: 'An architectural four-bedroom limestone bungalow in Thaltej distinguished by vertical teak louvers and a tranquil courtyard entrance.',
+      description: [
+        'Tucked inside a peaceful residential lane in Thaltej, The Limestone Bungalow is defined by honest natural materials—honed Kota and limestone slabs, slatted cedar screens, and lime-washed plaster.',
+        'A shallow entry reflection court cools incoming breezes before opening into an airy drawing room and adjacent dining conservatory.',
+        'Four spacious bedrooms, a shaded terrace baradari, and private driveway parking deliver timeless independent living.'
+      ],
+      highlights: [
+        'Honed natural limestone facade with architectural louvers',
+        'Entrance reflection water feature for micro-climate cooling',
+        'Four large en-suite bedrooms across two levels',
+        'Shaded upper terrace pavilion for evening gatherings',
+        'Private residential lane with controlled gated access'
+      ],
+      amenities: [
+        'Courtyard Water Feature',
+        'Private Terrace Pavilion',
+        'Home Office Study',
+        '2 Covered + 2 Open Parkings',
+        'Solar Inverter Provision',
+        'CCTV Perimeter Coverage'
+      ],
+      nearbyLandmarks: [
+        { name: 'Hebatpur Road Avenue (Sample)', distance: '0.8 km' },
+        { name: 'Thaltej Lake Promenade (Sample)', distance: '1.4 km' },
+        { name: 'SG Highway Business District (Sample)', distance: '2.2 km' },
+        { name: 'Sterling & Zydus Corridor (Sample)', distance: '2.6 km' }
+      ]
+    },
+    {
+      id: 'he-10',
+      title: 'Horizon Corner Penthouse',
+      location: 'Sindhu Bhavan Road, Ahmedabad',
+      areaTag: 'Bodakdev',
+      listingType: 'Rent',
+      propertyType: 'Penthouse',
+      price: 185000,
+      priceDisplay: '₹1,85,000 / mo',
+      bedrooms: 4,
+      bedroomsLabel: '4 Beds',
+      bathrooms: 4,
+      areaSqFt: 3900,
+      featured: false,
+      listedDate: '2026-10-10',
+      furnishing: 'Fully Furnished',
+      possession: 'Immediate Lease',
+      image: 'assets/images/prop-10.jpg',
+      imageAlt: 'Horizon Corner Penthouse double-height glass living pavilion opening to skyline deck',
+      gallery: [
+        {
+          src: 'assets/images/prop-10.jpg',
+          alt: 'Twilight view of Horizon Corner Penthouse glass pavilion and deck',
+          caption: 'Double-height living pavilion opening to sky deck'
+        },
+        {
+          src: 'assets/images/gal-04.jpg',
+          alt: 'Wraparound rooftop terrace lounge at dusk',
+          caption: 'Expansive skyline lounge terrace'
+        },
+        {
+          src: 'assets/images/gal-03.jpg',
+          alt: 'Primary bedroom suite with sheer linen curtains',
+          caption: 'Corner primary suite with skyline view'
+        },
+        {
+          src: 'assets/images/gal-05.jpg',
+          alt: 'Freestanding soaking tub in limestone master bath',
+          caption: 'Luxury limestone master bathroom'
+        }
+      ],
+      summary: 'A corner duplex penthouse for executive lease off Sindhu Bhavan Road, featuring double-height glazing and a private skyline deck.',
+      description: [
+        'Rising above Ahmedabad’s premier lifestyle boulevard, Horizon Corner Penthouse offers an impressive sense of space and quiet elevation.',
+        'The lower level features a dramatic double-height living room, designer show kitchen, and guest bedroom, while the upper level houses the primary suite, two family bedrooms, and an open sky lounge.',
+        'Tailored for corporate executives or design-conscious families seeking flexible furnished luxury.'
+      ],
+      highlights: [
+        'Double-height corner glass facade with panoramic views',
+        'Private sky deck equipped with outdoor lounge seating',
+        'Designer furnishings, curated art, and integrated sound',
+        'Dedicated service entrance and staff room',
+        'Three covered basement parking slots'
+      ],
+      amenities: [
+        'Private Skyline Deck',
+        'Resident Club & Pool',
+        'Private Lift Lobby',
+        'Central Air Conditioning',
+        '3 Covered Car Parks',
+        'Concierge Services'
+      ],
+      nearbyLandmarks: [
+        { name: 'Sindhu Bhavan Boulevard (Sample)', distance: '0.2 km' },
+        { name: 'Ambli Garden Circle (Sample)', distance: '1.5 km' },
+        { name: 'Bodakdev Cultural Centre (Sample)', distance: '1.8 km' },
+        { name: 'SG Highway Access (Sample)', distance: '1.3 km' }
+      ]
+    },
+    {
+      id: 'he-11',
+      title: 'Atelier Corporate Floor',
+      location: 'Prahlad Nagar, Ahmedabad',
+      areaTag: 'Prahlad Nagar',
+      listingType: 'Buy',
+      propertyType: 'Commercial',
+      price: 31000000,
+      priceDisplay: '₹3.10 Cr',
+      bedrooms: 0,
+      bedroomsLabel: 'Executive Floor',
+      bathrooms: 3,
+      areaSqFt: 3600,
+      featured: false,
+      listedDate: '2026-10-04',
+      furnishing: 'Semi-Furnished',
+      possession: 'Ready to Move',
+      image: 'assets/images/prop-11.jpg',
+      imageAlt: 'Atelier Corporate Floor modern commercial workspace with timber ceiling and panoramic windows',
+      gallery: [
+        {
+          src: 'assets/images/prop-11.jpg',
+          alt: 'Panoramic daylight-filled corporate workspace in Prahlad Nagar',
+          caption: 'Column-free 3,600 sq. ft. executive office floorplate'
+        },
+        {
+          src: 'assets/images/gal-12.jpg',
+          alt: 'Travertine corporate reception area',
+          caption: 'Welcoming reception and client gallery'
+        },
+        {
+          src: 'assets/images/gal-10.jpg',
+          alt: 'Private boardroom with oak conference table',
+          caption: 'Glass-enclosed executive meeting suite'
+        },
+        {
+          src: 'assets/images/gal-11.jpg',
+          alt: 'Open studio bays with warm timber accents',
+          caption: 'Flexible studio configuration'
+        }
+      ],
+      summary: 'A full-floor Grade-A commercial ownership opportunity in Prahlad Nagar with panoramic glazing and column-free flexibility.',
+      description: [
+        'Designed for forward-looking enterprises seeking permanent headquarters ownership, Atelier Corporate Floor occupies an entire corner level in a boutique Prahlad Nagar business tower.',
+        'The 3,600 sq. ft. column-free span allows seamless configuration for executive suites, studio bays, or client-facing advisory lounges, complemented by warm timber acoustic ceilings and high floor-to-slab clearance.',
+        'Four reserved basement parking bays and high-efficiency facade glazing deliver low long-term operating costs.'
+      ],
+      highlights: [
+        'Column-free 3,600 sq. ft. contiguous commercial floorplate',
+        '3.8-metre floor-to-slab height with acoustic baffles',
+        'Separate executive, staff, and visitor washroom cores',
+        'Four dedicated covered parking bays',
+        'LEED-inspired double-glazed solar control facade'
+      ],
+      amenities: [
+        'Full Floor Ownership',
+        'High-Speed Elevators',
+        '100% Power Backup',
+        '4 Reserved Parkings',
+        'Fire & Life Safety Certified',
+        '24/7 Managed Security'
+      ],
+      nearbyLandmarks: [
+        { name: '100 Feet Anand Nagar Road (Sample)', distance: '0.3 km' },
+        { name: 'Prahlad Nagar Garden (Sample)', distance: '0.6 km' },
+        { name: 'SG Highway Expressway (Sample)', distance: '0.8 km' },
+        { name: 'Vastrapur Commercial Zone (Sample)', distance: '2.4 km' }
+      ]
+    },
+    {
+      id: 'he-12',
+      title: 'Marigold Courtyard Home',
+      location: 'Satellite, Ahmedabad',
+      areaTag: 'Satellite',
+      listingType: 'Rent',
+      propertyType: 'Independent House',
+      price: 78000,
+      priceDisplay: '₹78,000 / mo',
+      bedrooms: 3,
+      bedroomsLabel: '3 Beds',
+      bathrooms: 3,
+      areaSqFt: 2650,
+      featured: false,
+      listedDate: '2026-09-27',
+      furnishing: 'Semi-Furnished',
+      possession: 'Immediate Lease',
+      image: 'assets/images/prop-12.jpg',
+      imageAlt: 'Marigold Courtyard Home warm sand plaster house with arched shaded verandah',
+      gallery: [
+        {
+          src: 'assets/images/prop-12.jpg',
+          alt: 'Warm sand-toned exterior of Marigold Courtyard Home with verandah',
+          caption: 'Shaded front verandah and private garden wall'
+        },
+        {
+          src: 'assets/images/gal-07.jpg',
+          alt: 'Leafy private garden courtyard',
+          caption: 'Private rear garden and outdoor sit-out'
+        },
+        {
+          src: 'assets/images/gal-06.jpg',
+          alt: 'Warm dining area with sunlit windows',
+          caption: 'Inviting dining room adjoining kitchen'
+        },
+        {
+          src: 'assets/images/gal-09.jpg',
+          alt: 'Quiet bedroom suite with warm timber finishes',
+          caption: 'Restful primary bedroom'
+        }
+      ],
+      summary: 'A warm, character-rich three-bedroom independent courtyard residence for lease in a peaceful pocket of Satellite.',
+      description: [
+        'Blending contemporary comfort with classic Ahmedabad courtyard proportions, Marigold Courtyard Home offers rare ground-level ease in central Satellite.',
+        'An arched shaded verandah welcomes visitors into a sunlit living hall, dining room, and three calm bedrooms arranged for cross-ventilation and privacy.',
+        'Complete with a fenced courtyard garden, covered porch parking, and proximity to parks, markets, and transit links.'
+      ],
+      highlights: [
+        'Independent ground-plus-one layout with private gate',
+        'Shaded front verandah and private rear garden court',
+        'Semi-furnished with wardrobes, kitchen fittings, and ACs',
+        'Quiet tree-lined residential street in central Satellite',
+        'Covered porch parking for two cars'
+      ],
+      amenities: [
+        'Private Garden Court',
+        'Shaded Verandah',
+        'Covered Porch Parking',
+        'Modular Kitchen',
+        'Solar Water Heater',
+        'Pet-Friendly Yard'
+      ],
+      nearbyLandmarks: [
+        { name: 'Ramdev Nagar Cross Road (Sample)', distance: '0.6 km' },
+        { name: 'ISRO Colony Green Belt (Sample)', distance: '1.0 km' },
+        { name: 'Shivranjani BRTS Station (Sample)', distance: '1.9 km' },
+        { name: 'Vastrapur Lake Park (Sample)', distance: '2.2 km' }
+      ]
+    }
+  ];
+
+  /**
+   * Format an integer rupee amount using Indian numbering (Lakhs / Crores or monthly).
+   */
+  function formatINR(amount, listingType) {
+    var num = Number(amount);
+    if (!Number.isFinite(num) || num <= 0) return 'Price on Request';
+
+    if (listingType === 'Rent') {
+      return '₹' + num.toLocaleString('en-IN') + ' / mo';
+    }
+    if (num >= 10000000) {
+      return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+    }
+    if (num >= 100000) {
+      var lac = num / 100000;
+      return '₹' + (Number.isInteger(lac) ? lac : lac.toFixed(1)) + ' Lac';
+    }
+    return '₹' + num.toLocaleString('en-IN');
+  }
+
+  function getPropertyById(id) {
+    if (!id) return null;
+    for (var i = 0; i < HAVEN_PROPERTIES.length; i++) {
+      if (HAVEN_PROPERTIES[i].id === id) return HAVEN_PROPERTIES[i];
+    }
+    return null;
+  }
+
+  function getUniqueLocations() {
+    var seen = Object.create(null);
+    var out = [];
+    for (var i = 0; i < HAVEN_PROPERTIES.length; i++) {
+      var tag = HAVEN_PROPERTIES[i].areaTag;
+      if (!seen[tag]) {
+        seen[tag] = true;
+        out.push(tag);
+      }
+    }
+    return out;
+  }
+
+  function getFavourites() {
+    try {
+      var raw = global.localStorage.getItem(FAVOURITES_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavourites(ids) {
+    try {
+      global.localStorage.setItem(FAVOURITES_KEY, JSON.stringify(ids));
+    } catch (e) {
+      // Fail gracefully if storage is restricted
+    }
+  }
+
+  function isFavourite(id) {
+    return getFavourites().indexOf(id) !== -1;
+  }
+
+  function toggleFavourite(id) {
+    var favs = getFavourites();
+    var idx = favs.indexOf(id);
+    var active;
+    if (idx === -1) {
+      favs.push(id);
+      active = true;
+    } else {
+      favs.splice(idx, 1);
+      active = false;
+    }
+    saveFavourites(favs);
+    return { active: active, favourites: favs };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * Shared property card HTML generator used across Featured, All Properties, and Similar Properties.
+   */
+  function renderPropertyCard(property, options) {
+    var opts = options || {};
+    var detailBase = opts.detailBase || 'property.html';
+    var saved = isFavourite(property.id);
+    var detailUrl = detailBase + '?id=' + encodeURIComponent(property.id);
+    var priceText = property.priceDisplay || formatINR(property.price, property.listingType);
+    var bedsText = property.bedrooms > 0 ? property.bedrooms + ' Beds' : (property.bedroomsLabel || 'Commercial');
+
+    return (
+      '<article class="property-card" data-property-id="' + escapeHtml(property.id) + '">' +
+        '<div class="property-card__media">' +
+          '<a href="' + detailUrl + '" class="property-card__image-link" aria-label="View details for ' + escapeHtml(property.title) + '">' +
+            '<img src="' + escapeHtml(property.image) + '" alt="' + escapeHtml(property.imageAlt) + '" loading="lazy" width="600" height="400">' +
+          '</a>' +
+          '<div class="property-card__badges">' +
+            '<span class="badge badge--' + property.listingType.toLowerCase() + '">' + escapeHtml(property.listingType) + '</span>' +
+            (property.featured ? '<span class="badge badge--featured">Featured</span>' : '') +
+          '</div>' +
+          '<button type="button" class="fav-btn' + (saved ? ' is-active' : '') + '" ' +
+            'data-fav-id="' + escapeHtml(property.id) + '" ' +
+            'aria-pressed="' + (saved ? 'true' : 'false') + '" ' +
+            'aria-label="' + (saved ? 'Remove ' : 'Save ') + escapeHtml(property.title) + ' from favourites">' +
+            '<svg class="icon-heart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+              '<path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="property-card__body">' +
+          '<div class="property-card__meta-top">' +
+            '<span class="property-card__type">' + escapeHtml(property.propertyType) + '</span>' +
+            '<span class="property-card__demo-tag">Sample Listing</span>' +
+          '</div>' +
+          '<div class="property-card__price">' + escapeHtml(priceText) + '</div>' +
+          '<h3 class="property-card__title">' +
+            '<a href="' + detailUrl + '">' + escapeHtml(property.title) + '</a>' +
+          '</h3>' +
+          '<p class="property-card__location">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+              '<path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>' +
+              '<circle cx="12" cy="9.5" r="2.5"/>' +
+            '</svg>' +
+            '<span>' + escapeHtml(property.location) + '</span>' +
+          '</p>' +
+          '<ul class="property-card__specs" aria-label="Property specifications">' +
+            '<li>' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+                '<path d="M3 7v11m18-6v6M3 14h18M6 14v-3a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/>' +
+              '</svg>' +
+              '<span>' + escapeHtml(bedsText) + '</span>' +
+            '</li>' +
+            '<li>' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+                '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zm3 0V7a2 2 0 0 1 2-2h1"/>' +
+              '</svg>' +
+              '<span>' + escapeHtml(String(property.bathrooms)) + ' Baths</span>' +
+            '</li>' +
+            '<li>' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+                '<rect x="4" y="4" width="16" height="16" rx="1"/>' +
+                '<path d="M4 9h16M9 4v16"/>' +
+              '</svg>' +
+              '<span>' + escapeHtml(property.areaSqFt.toLocaleString('en-IN')) + ' sq ft</span>' +
+            '</li>' +
+          '</ul>' +
+          '<div class="property-card__footer">' +
+            '<a href="' + detailUrl + '" class="btn btn--outline btn--full">' +
+              '<span>View Property</span>' +
+              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+                '<path d="M5 12h14m-6-6 6 6-6 6"/>' +
+              '</svg>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  global.HAVEN_PROPERTIES = HAVEN_PROPERTIES;
+  global.HavenData = {
+    properties: HAVEN_PROPERTIES,
+    formatINR: formatINR,
+    getPropertyById: getPropertyById,
+    getUniqueLocations: getUniqueLocations,
+    getFavourites: getFavourites,
+    isFavourite: isFavourite,
+    toggleFavourite: toggleFavourite,
+    renderPropertyCard: renderPropertyCard,
+    escapeHtml: escapeHtml
+  };
+})(window);

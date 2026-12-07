@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | HAVEN ESTATES — Ahmedabad</title>
+  <meta name="description" content="View architectural details, photo gallery, amenities, and illustrative neighbourhood highlights for a demonstration listing on Haven Estates.">
+  <meta property="og:title" content="Property Details | HAVEN ESTATES">
+  <meta property="og:description" content="Explore architectural specifications and photo gallery on Haven Estates Ahmedabad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/prop-01.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-bar__inner">
+      <p class="announcement-bar__text">
+        <span class="announcement-bar__dot" aria-hidden="true"></span>
+        <span>Discover exceptional properties across Ahmedabad.</span>
+      </p>
+      <a href="index.html#contact" class="announcement-bar__cta">
+        <span>Book a Consultation</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="index.html#home" class="brand-logo" aria-label="Haven Estates Home">
+        <span class="brand-logo__mark" aria-hidden="true">H</span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">HAVEN ESTATES</span>
+          <span class="brand-logo__sub">Ahmedabad · Portfolio Demo</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span class="nav-toggle__lines" aria-hidden="true">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#properties" class="nav-link is-active">Properties</a></li>
+          <li><a href="index.html?listing=Buy#properties" class="nav-link">Buy</a></li>
+          <li><a href="index.html?listing=Rent#properties" class="nav-link">Rent</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="index.html?saved=1#properties" class="saved-trigger" aria-label="View saved properties">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>
+            </svg>
+            <span>Saved</span>
+            <span class="saved-trigger__count" id="nav-saved-count">0</span>
+          </a>
+          <a href="index.html#list-property" class="btn btn--primary btn--sm">List Your Property</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="property-detail-root"></div>
+  </main>
+
+  <!-- Accessible Image Lightbox -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <span class="lightbox__counter" id="lightbox-counter">1 / 4</span>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close gallery lightbox">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox__stage">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous photograph">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <img src="" alt="" id="lightbox-image">
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next photograph">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html#home" class="brand-logo" aria-label="Haven Estates Home">
+            <span class="brand-logo__mark" aria-hidden="true">H</span>
+            <span class="brand-logo__text">
+              <span class="brand-logo__name">HAVEN ESTATES</span>
+              <span class="brand-logo__sub">Ahmedabad · Portfolio Demo</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">Find a place that feels like home. A portfolio demonstration showcasing architectural residential and commercial listings in Ahmedabad, Gujarat.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#featured">Featured Residences</a></li>
+            <li><a href="index.html#properties">All Properties</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Property Categories</h3>
+          <ul class="footer-links">
+            <li><a href="index.html?type=Apartment#properties">Luxury Apartments</a></li>
+            <li><a href="index.html?type=Villa#properties">Private Villas</a></li>
+            <li><a href="index.html?type=Independent%20House#properties">Independent Houses</a></li>
+            <li><a href="index.html?type=Penthouse#properties">Sky Penthouses</a></li>
+            <li><a href="index.html?type=Commercial#properties">Commercial Suites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sample Contact (Placeholder)</h3>
+          <ul class="footer-contact-list">
+            <li>402 Courtyard Pavilion, Sindhu Bhavan Road, Bodakdev, Ahmedabad 380054</li>
+            <li>+91 79 4000 0000 (Sample)</li>
+            <li>hello@havenestates-demo.example</li>
+            <li>Mon – Sat: 10:00 AM – 7:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> HAVEN ESTATES. Fictional portfolio demonstration project — Ahmedabad, Gujarat, India.</p>
+        <p>All listings, figures &amp; landmarks are illustrative sample content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="js/properties.js"></script>
+  <script src="js/property-details.js"></script>
+</body>
+</html>

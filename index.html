@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAVEN ESTATES | Architectural Homes &amp; Luxury Real Estate in Ahmedabad</title>
+  <meta name="description" content="Explore Haven Estates — a curated portfolio demonstration showcasing architectural residences, villas, penthouses, and boutique commercial spaces across Ahmedabad, Gujarat.">
+  <meta property="og:title" content="HAVEN ESTATES | Find a Place That Feels Like Home">
+  <meta property="og:description" content="Discover exceptional demonstration residences across Bodakdev, Satellite, Thaltej, Prahlad Nagar, and South Bopal in Ahmedabad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-luxury-residence.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "HAVEN ESTATES (Portfolio Demonstration)",
+    "description": "Fictional architectural real estate agency demonstration website focused on Ahmedabad, Gujarat, India.",
+    "inLanguage": "en-IN"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- A. Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-bar__inner">
+      <p class="announcement-bar__text">
+        <span class="announcement-bar__dot" aria-hidden="true"></span>
+        <span>Discover exceptional properties across Ahmedabad.</span>
+      </p>
+      <a href="#contact" class="announcement-bar__cta">
+        <span>Book a Consultation</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- B. Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand-logo" aria-label="Haven Estates Home">
+        <span class="brand-logo__mark" aria-hidden="true">H</span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">HAVEN ESTATES</span>
+          <span class="brand-logo__sub">Ahmedabad · Portfolio Demo</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span class="nav-toggle__lines" aria-hidden="true">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link is-active" data-nav-section="home">Home</a></li>
+          <li><a href="#properties" class="nav-link" data-nav-section="properties">Properties</a></li>
+          <li><a href="#properties" class="nav-link" data-listing-filter="Buy">Buy</a></li>
+          <li><a href="#properties" class="nav-link" data-listing-filter="Rent">Rent</a></li>
+          <li><a href="#about" class="nav-link" data-nav-section="about">About</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-section="contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="saved-trigger" id="nav-saved-btn" aria-pressed="false" title="Show saved properties">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>
+            </svg>
+            <span>Saved</span>
+            <span class="saved-trigger__count" id="nav-saved-count">0</span>
+          </button>
+          <a href="#list-property" class="btn btn--primary btn--sm">List Your Property</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- C. Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero__media" aria-hidden="true">
+        <img src="assets/images/hero-luxury-residence.jpg" alt="Modern luxury villa residence with warm evening lighting and pool" width="1600" height="1000" fetchpriority="high">
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__eyebrow">Ahmedabad Architectural Real Estate</span>
+          <h1 class="hero__title">Find a Place That Feels Like Home.</h1>
+          <p class="hero__subtitle">Explore thoughtfully selected properties and discover a home that matches your lifestyle.</p>
+
+          <div class="hero__actions">
+            <a href="#properties" class="btn btn--gold">
+              <span>Browse Properties</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#list-property" class="btn btn--outline-light">List Your Property</a>
+          </div>
+
+          <div class="hero__trust" aria-label="Agency highlights">
+            <span class="hero__trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Curated Architectural Portfolio (Demo)</span>
+            </span>
+            <span class="hero__trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>
+                <circle cx="12" cy="9.5" r="2.2"/>
+              </svg>
+              <span>Focused on Prime Ahmedabad Neighbourhoods</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Property Search Section -->
+    <section class="search-section" id="search" aria-label="Property search and filters">
+      <div class="container">
+        <div class="search-panel">
+          <div class="search-panel__header">
+            <h2 class="search-panel__title">Refine Your Property Search</h2>
+            <p class="search-panel__summary" id="search-summary">Showing <strong>12</strong> demonstration properties across Ahmedabad</p>
+          </div>
+
+          <form class="search-form" id="property-search-form" novalidate>
+            <div class="form-field">
+              <label for="filter-location" class="form-field__label">Location</label>
+              <input type="text" id="filter-location" name="location" class="form-control" list="ahmedabad-locations" placeholder="e.g. Bodakdev, Thaltej, Satellite">
+              <datalist id="ahmedabad-locations">
+                <option value="Bodakdev"></option>
+                <option value="Thaltej"></option>
+                <option value="Satellite"></option>
+                <option value="Prahlad Nagar"></option>
+                <option value="South Bopal"></option>
+                <option value="Shela"></option>
+                <option value="Science City"></option>
+                <option value="Sindhu Bhavan Road"></option>
+              </datalist>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-listing-type" class="form-field__label">Listing Type</label>
+              <select id="filter-listing-type" name="listingType" class="form-control">
+                <option value="all">Buy or Rent (All)</option>
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-property-type" class="form-field__label">Property Type</label>
+              <select id="filter-property-type" name="propertyType" class="form-control">
+                <option value="all">All Property Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Independent House">Independent House</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-bedrooms" class="form-field__label">Bedrooms</label>
+              <select id="filter-bedrooms" name="bedrooms" class="form-control">
+                <option value="all">Any Configuration</option>
+                <option value="2">2+ Bedrooms</option>
+                <option value="3">3+ Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+                <option value="5">5 Bedrooms</option>
+                <option value="0">Commercial / Studio</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-min-budget" class="form-field__label">Minimum Budget</label>
+              <select id="filter-min-budget" name="minBudget" class="form-control">
+                <option value="">No Minimum</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-max-budget" class="form-field__label">Maximum Budget</label>
+              <select id="filter-max-budget" name="maxBudget" class="form-control">
+                <option value="">No Maximum</option>
+              </select>
+            </div>
+
+            <div class="search-form__actions">
+              <button type="submit" class="btn btn--primary" id="search-submit-btn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <span>Search Properties</span>
+              </button>
+              <button type="button" class="btn btn--outline" id="clear-filters-btn">Clear Filters</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Featured Properties -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Featured Collection</span>
+            <h2 class="section-title">Exceptional Places. Extraordinary Living.</h2>
+            <p class="section-subtitle">Six flagship architectural residences and commercial suites selected across Ahmedabad’s most sought-after avenues.</p>
+          </div>
+          <div class="demo-note" role="note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <span>Fictional demonstration listings — not live market inventory</span>
+          </div>
+        </div>
+
+        <div class="property-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- F. All Properties Section -->
+    <section class="section section--sand" id="properties">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Complete Catalogue</span>
+            <h2 class="section-title">Explore All Properties</h2>
+            <p class="section-subtitle">Filter by neighbourhood, transaction type, budget, or configuration, and save favourites locally in your browser.</p>
+          </div>
+          <div class="demo-note" role="note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/>
+            </svg>
+            <span>Saved favourites persist via browser localStorage</span>
+          </div>
+        </div>
+
+        <div class="listing-toolbar">
+          <div class="filter-pills" role="group" aria-label="Quick listing filter">
+            <button type="button" class="filter-pill is-active" data-quick-filter="all">All Properties</button>
+            <button type="button" class="filter-pill" data-quick-filter="Buy">Buy</button>
+            <button type="button" class="filter-pill" data-quick-filter="Rent">Rent</button>
+            <button type="button" class="filter-pill" data-quick-filter="saved" id="saved-pill-btn">Saved (<span id="pill-saved-count">0</span>)</button>
+          </div>
+
+          <div class="listing-toolbar__right">
+            <p class="results-count" id="results-count" aria-live="polite">Showing <strong>6</strong> of <strong>12</strong> matching properties</p>
+
+            <div class="sort-control">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select" name="sort">
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-grid" id="properties-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5M8 11h6"/>
+            </svg>
+          </div>
+          <h3>No matching properties found</h3>
+          <p id="empty-state-message">No demonstration listings match your active search criteria. Try broadening your budget range, clearing a bedroom filter, or resetting all filters.</p>
+          <button type="button" class="btn btn--primary" id="empty-reset-btn">Clear All Filters</button>
+        </div>
+
+        <div class="load-more-wrap" id="load-more-wrap">
+          <button type="button" class="btn btn--outline" id="load-more-btn">Load More Properties</button>
+          <p class="load-more-meta" id="load-more-meta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. Why Choose Haven Estates -->
+    <section class="section section--white" id="why-haven">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">The Haven Standard</span>
+          <h2 class="section-title">Why Choose Haven Estates</h2>
+          <p class="section-subtitle">A calm, design-led approach to discovering homes and commercial spaces across Ahmedabad.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__top">
+              <span class="pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+                </svg>
+              </span>
+              <span class="pillar-card__num">01</span>
+            </div>
+            <h3>Carefully Selected Properties</h3>
+            <p>Every residence is evaluated for natural daylight, spatial proportion, build quality, and enduring neighbourhood appeal.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__top">
+              <span class="pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>
+                  <circle cx="12" cy="9.5" r="2.5"/>
+                </svg>
+              </span>
+              <span class="pillar-card__num">02</span>
+            </div>
+            <h3>Local Market Knowledge</h3>
+            <p>Focused familiarity with Ahmedabad’s residential corridors—from established Satellite lanes to emerging Shela and Science City enclaves.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__top">
+              <span class="pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <path d="M14 2v6h6M9 14l2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="pillar-card__num">03</span>
+            </div>
+            <h3>Transparent Guidance</h3>
+            <p>Clear presentation of floor areas, furnishing status, pricing benchmarks, and practical neighbourhood trade-offs without guesswork.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__top">
+              <span class="pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <span class="pillar-card__num">04</span>
+            </div>
+            <h3>Dedicated Support</h3>
+            <p>Structured scheduling, clear property comparisons, and attentive coordination tailored around your household or business timeline.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- J. About Us -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="about-media__frame">
+              <img src="assets/images/about-editorial-interior.jpg" alt="Sunlit modern luxury living room with warm limestone walls and walnut joinery" loading="lazy" width="1200" height="800">
+            </div>
+            <p class="about-media__caption">Architectural spaces chosen for natural light, honest materials, and quiet comfort.</p>
+          </div>
+
+          <div class="about-content reveal">
+            <span class="eyebrow">About Haven Estates</span>
+            <h2 class="section-title">More Than Property. A Better Way to Find Home.</h2>
+            <p class="about-content__lead">At Haven Estates, we believe finding the right property should feel clear, comfortable, and rewarding. Our approach focuses on understanding your needs and helping you explore spaces that fit your lifestyle.</p>
+            <p class="about-content__body">Created as an editorial showcase for luxury real estate in Ahmedabad, Haven Estates pairs architectural storytelling with practical search tools—allowing buyers, tenants, and property owners to evaluate spaces with calm clarity rather than noisy marketplace clutter.</p>
+
+            <div class="about-mission">
+              <div class="about-mission__label">Our Mission</div>
+              <p>To present thoughtful residences and workplaces with clarity, warmth, and architectural respect—helping people recognize a place that truly feels like home.</p>
+            </div>
+
+            <div class="about-actions">
+              <a href="#properties" class="btn btn--primary">Explore Properties</a>
+              <a href="#services" class="btn btn--outline">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. Services -->
+    <section class="section section--white" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Advisory &amp; Representation</span>
+          <h2 class="section-title">Tailored Property Services</h2>
+          <p class="section-subtitle">Illustrative service offerings structured to support every stage of buying, leasing, selling, or planning a move in Ahmedabad.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__head">
+              <span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Buying a Property</h3>
+                <p>Shortlist residences, villas, penthouses, and independent homes aligned with your preferred neighbourhoods, floorplan needs, and budget parameters.</p>
+              </div>
+            </div>
+            <a href="#properties" class="service-card__link" data-listing-filter="Buy">
+              <span>Browse Properties to Buy</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__head">
+              <span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="8" cy="15" r="4"/>
+                  <path d="M10.85 12.15 19 4m-3 3 2 2m-4 0 2 2"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Renting a Property</h3>
+                <p>Discover turnkey furnished homes, courtyard houses, and executive office suites across Ahmedabad’s established residential and commercial belts.</p>
+              </div>
+            </div>
+            <a href="#properties" class="service-card__link" data-listing-filter="Rent">
+              <span>Explore Rental Listings</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__head">
+              <span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3v18M17 7.5c0-2-2.2-3.5-5-3.5S7 5.5 7 7.5 9.2 11 12 11s5 1.5 5 3.5-2.2 3.5-5 3.5-5-1.5-5-3.5"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Selling Your Property</h3>
+                <p>Present architectural homes and commercial spaces with editorial photography, clear positioning, and structured enquiries from qualified prospects.</p>
+              </div>
+            </div>
+            <a href="#list-property" class="service-card__link">
+              <span>Submit Property Details</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__head">
+              <span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Property Consultation</h3>
+                <p>Discuss neighbourhood character, property-type trade-offs, and space planning in a one-on-one introductory session tailored to your goals.</p>
+              </div>
+            </div>
+            <a href="#contact" class="service-card__link">
+              <span>Request a Consultation</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- L. Testimonials (Fictional Demonstration Content) -->
+    <section class="section section--navy" id="testimonials">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Client Perspectives</span>
+            <h2 class="section-title">Thoughtful Experiences</h2>
+            <p class="section-subtitle">Illustrative client stories created to demonstrate how testimonials appear in a finished agency showcase.</p>
+          </div>
+          <div class="demo-note demo-note--dark" role="note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <span>Fictional Sample Testimonials — Demonstration Only</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-card__quote-mark" aria-hidden="true">“</div>
+              <blockquote>Every shortlisted home felt genuinely aligned with what we asked for—quiet street orientation, morning light, and space for family gatherings without wasting weekends on mismatched visits.</blockquote>
+            </div>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__name">Aarav &amp; Meera Shah</div>
+              <div class="testimonial-card__role">Sample Homebuyer · Bodakdev (Illustrative)</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-card__quote-mark" aria-hidden="true">“</div>
+              <blockquote>When relocating our design practice to Prahlad Nagar, having clear floorplate metrics and realistic lease comparisons made choosing our workspace calm and straightforward.</blockquote>
+            </div>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__name">Rohan Desai</div>
+              <div class="testimonial-card__role">Sample Commercial Tenant · Prahlad Nagar (Illustrative)</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-card__quote-mark" aria-hidden="true">“</div>
+              <blockquote>The presentation of our Satellite residence highlighted its courtyard architecture and garden character with the care it deserved, leading to thoughtful enquiries from day one.</blockquote>
+            </div>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__name">Kavita Patel</div>
+              <div class="testimonial-card__role">Sample Property Owner · Satellite (Illustrative)</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- M. List Your Property -->
+    <section class="section" id="list-property">
+      <div class="container">
+        <div class="split-layout">
+          <div class="reveal">
+            <span class="eyebrow">For Property Owners</span>
+            <h2 class="section-title">List Your Property with Haven Estates</h2>
+            <p class="section-subtitle">Share your property details to preview the owner onboarding flow. Every field is validated client-side to demonstrate a polished commercial submission experience.</p>
+
+            <div class="split-info__list">
+              <div class="split-info__item">
+                <span class="split-info__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <circle cx="8.5" cy="9.5" r="1.5"/>
+                    <path d="m21 15-5-5-9 9"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Editorial Presentation</h3>
+                  <p>Structured specifications, architectural storytelling, and clean gallery layouts tailored for discerning buyers and tenants.</p>
+                </div>
+              </div>
+
+              <div class="split-info__item">
+                <span class="split-info__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Frontend Portfolio Demo</h3>
+                  <p>Submitting this form validates inputs and displays an instant confirmation preview—no data is transmitted to a live agency server.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card reveal">
+            <div class="form-card__demo-banner">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4m0 4h.01"/>
+              </svg>
+              <span><strong>Frontend Demo Notice:</strong> This form demonstrates client-side validation and confirmation UI. Submissions are not sent to an external backend or real estate agency.</span>
+            </div>
+
+            <form id="list-property-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="owner-name" class="form-field__label">Owner Name *</label>
+                <input type="text" id="owner-name" name="ownerName" class="form-control" placeholder="Your full name" required>
+                <span class="field-error" id="error-owner-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="owner-email" class="form-field__label">Email Address *</label>
+                <input type="email" id="owner-email" name="ownerEmail" class="form-control" placeholder="name@example.com" required>
+                <span class="field-error" id="error-owner-email" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="owner-phone" class="form-field__label">Phone Number *</label>
+                <input type="tel" id="owner-phone" name="ownerPhone" class="form-control" placeholder="+91 98000 00000" required>
+                <span class="field-error" id="error-owner-phone" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="owner-location" class="form-field__label">Property Location *</label>
+                <input type="text" id="owner-location" name="propertyLocation" class="form-control" placeholder="e.g. Bodakdev, Ahmedabad" required>
+                <span class="field-error" id="error-owner-location" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="owner-property-type" class="form-field__label">Property Type *</label>
+                <select id="owner-property-type" name="propertyType" class="form-control" required>
+                  <option value="">Select type</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Independent House">Independent House</option>
+                  <option value="Penthouse">Penthouse</option>
+                  <option value="Commercial">Commercial</option>
+                </select>
+                <span class="field-error" id="error-owner-property-type" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="owner-listing-type" class="form-field__label">Listing Type *</label>
+                <select id="owner-listing-type" name="listingType" class="form-control" required>
+                  <option value="">Select listing type</option>
+                  <option value="Buy">For Sale (Buy)</option>
+                  <option value="Rent">For Lease (Rent)</option>
+                </select>
+                <span class="field-error" id="error-owner-listing-type" role="alert"></span>
+              </div>
+
+              <div class="form-field form-grid--full">
+                <label for="owner-price" class="form-field__label">Expected Price (INR) *</label>
+                <input type="text" id="owner-price" name="expectedPrice" class="form-control" placeholder="e.g. ₹2.40 Cr or ₹85,000 / month" required>
+                <span class="field-error" id="error-owner-price" role="alert"></span>
+              </div>
+
+              <div class="form-field form-grid--full">
+                <label for="owner-description" class="form-field__label">Property Description *</label>
+                <textarea id="owner-description" name="propertyDescription" class="form-control" placeholder="Share layout details, built-up area, bedrooms, furnishing, and key highlights..." required></textarea>
+                <span class="field-error" id="error-owner-description" role="alert"></span>
+              </div>
+
+              <div class="form-grid--full">
+                <button type="submit" class="btn btn--primary btn--full">Preview Property Submission</button>
+              </div>
+            </form>
+
+            <div class="form-success" id="list-property-success" hidden>
+              <h3>Demo Property Submission Previewed</h3>
+              <p id="list-property-success-text"></p>
+              <button type="button" class="btn btn--outline btn--sm" id="list-property-reset">Submit Another Demo Listing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- N. Contact and Enquiry -->
+    <section class="section section--sand" id="contact">
+      <div class="container">
+        <div class="split-layout">
+          <div class="reveal">
+            <span class="eyebrow">Get in Touch</span>
+            <h2 class="section-title">Contact Haven Estates</h2>
+            <p class="section-subtitle">Questions about a residence or looking for tailored suggestions across Ahmedabad? Test the enquiry workflow below.</p>
+
+            <div class="split-info__list">
+              <div class="split-info__item">
+                <span class="split-info__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 21s-7-6.1-7-11.5a7 7 0 1 1 14 0C19 14.9 12 21 12 21z"/>
+                    <circle cx="12" cy="9.5" r="2.2"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Sample Studio Address (Placeholder)</h3>
+                  <p>402 Courtyard Pavilion, Sindhu Bhavan Road, Bodakdev, Ahmedabad, Gujarat 380054, India</p>
+                </div>
+              </div>
+
+              <div class="split-info__item">
+                <span class="split-info__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Sample Phone &amp; Email (Placeholders)</h3>
+                  <p>+91 79 4000 0000 · hello@havenestates-demo.example</p>
+                </div>
+              </div>
+
+              <div class="split-info__item">
+                <span class="split-info__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Sample Opening Hours (Placeholder)</h3>
+                  <p>Monday – Saturday: 10:00 AM – 7:00 PM IST · Sunday: By Appointment</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row" aria-label="Sample social links">
+              <a href="#contact" class="social-link" aria-label="Instagram (Demo Link)">Instagram (Demo)</a>
+              <a href="#contact" class="social-link" aria-label="LinkedIn (Demo Link)">LinkedIn (Demo)</a>
+              <a href="#contact" class="social-link" aria-label="YouTube (Demo Link)">YouTube (Demo)</a>
+            </div>
+          </div>
+
+          <div class="form-card reveal">
+            <div class="form-card__demo-banner">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4m0 4h.01"/>
+              </svg>
+              <span><strong>Frontend Demo Notice:</strong> Enquiries are validated locally in your browser for demonstration purposes and are not delivered to a real estate agent.</span>
+            </div>
+
+            <form id="contact-enquiry-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="form-field__label">Full Name *</label>
+                <input type="text" id="contact-name" name="name" class="form-control" placeholder="Your full name" required>
+                <span class="field-error" id="error-contact-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-field__label">Email Address *</label>
+                <input type="email" id="contact-email" name="email" class="form-control" placeholder="name@example.com" required>
+                <span class="field-error" id="error-contact-email" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-phone" class="form-field__label">Phone Number *</label>
+                <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="+91 98000 00000" required>
+                <span class="field-error" id="error-contact-phone" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-property" class="form-field__label">Interested Property</label>
+                <select id="contact-property" name="interestedProperty" class="form-control">
+                  <option value="General Advisory / Multiple Properties">General Advisory / Multiple Properties</option>
+                </select>
+                <span class="field-error" id="error-contact-property" role="alert"></span>
+              </div>
+
+              <div class="form-field form-grid--full">
+                <label for="contact-message" class="form-field__label">Message *</label>
+                <textarea id="contact-message" name="message" class="form-control" placeholder="Tell us about your preferred neighbourhood, timeline, or property questions..." required></textarea>
+                <span class="field-error" id="error-contact-message" role="alert"></span>
+              </div>
+
+              <div class="form-grid--full">
+                <button type="submit" class="btn btn--primary btn--full">Submit Enquiry</button>
+              </div>
+            </form>
+
+            <div class="form-success" id="contact-enquiry-success" hidden>
+              <h3>Demo Enquiry Recorded Locally</h3>
+              <p id="contact-enquiry-success-text"></p>
+              <button type="button" class="btn btn--outline btn--sm" id="contact-enquiry-reset">Send Another Demo Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- O. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" aria-label="Haven Estates Home">
+            <span class="brand-logo__mark" aria-hidden="true">H</span>
+            <span class="brand-logo__text">
+              <span class="brand-logo__name">HAVEN ESTATES</span>
+              <span class="brand-logo__sub">Ahmedabad · Portfolio Demo</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">Find a place that feels like home. A portfolio demonstration showcasing architectural residential and commercial listings in Ahmedabad, Gujarat.</p>
+          <div class="footer-social" aria-label="Demo social channels">
+            <a href="#contact" aria-label="Instagram Demo">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="LinkedIn Demo">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Email Demo">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#featured">Featured Residences</a></li>
+            <li><a href="#properties">All Properties</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#list-property">List Your Property</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Property Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#properties" data-type-filter="Apartment">Luxury Apartments</a></li>
+            <li><a href="#properties" data-type-filter="Villa">Private Villas</a></li>
+            <li><a href="#properties" data-type-filter="Independent House">Independent Houses</a></li>
+            <li><a href="#properties" data-type-filter="Penthouse">Sky Penthouses</a></li>
+            <li><a href="#properties" data-type-filter="Commercial">Commercial Suites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sample Contact (Placeholder)</h3>
+          <ul class="footer-contact-list">
+            <li>402 Courtyard Pavilion, Sindhu Bhavan Road, Bodakdev, Ahmedabad 380054</li>
+            <li>+91 79 4000 0000 (Sample)</li>
+            <li>hello@havenestates-demo.example</li>
+            <li>Mon – Sat: 10:00 AM – 7:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> HAVEN ESTATES. Fictional portfolio demonstration project — Ahmedabad, Gujarat, India.</p>
+        <p>All listings, figures &amp; testimonials are illustrative sample content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="js/properties.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
