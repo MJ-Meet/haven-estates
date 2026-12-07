@@ -353,6 +353,9 @@
     if (window.HavenCompare && typeof window.HavenCompare.refresh === 'function') {
       window.HavenCompare.refresh();
     }
+    if (typeof dataApi.bindImageFallbacks === 'function') {
+      dataApi.bindImageFallbacks(els.allGrid);
+    }
     updateMapState(matches);
   }
 
@@ -1303,19 +1306,156 @@
     }
   }
 
+  function renderFeaturedShowcase() {
+    var container = document.getElementById('featured-showcase');
+    if (!container) return;
+
+    var featured = dataApi.properties.filter(function (p) { return p.featured; });
+    if (featured.length < 3) featured = dataApi.properties.slice(0, 3);
+    var lead = featured[0];
+    var supporting = featured.slice(1, 3);
+    if (!lead) return;
+
+    var leadFav = dataApi.isFavourite(lead.id);
+    var leadHref = 'property.html?id=' + encodeURIComponent(lead.id);
+
+    var supportingHtml = supporting.map(function (item) {
+      var itemFav = dataApi.isFavourite(item.id);
+      var itemHref = 'property.html?id=' + encodeURIComponent(item.id);
+      var specsText = (item.bedrooms > 0 ? item.bedrooms + ' BHK · ' : '') + item.areaSqFt.toLocaleString('en-IN') + ' sq ft';
+      return (
+        '<article class="featured-showcase__item">' +
+          '<a href="' + itemHref + '" class="featured-showcase__thumb" aria-label="View details for ' + dataApi.escapeHtml(item.title) + '">' +
+            '<img src="' + dataApi.escapeHtml(item.image) + '" alt="' + dataApi.escapeHtml(item.imageAlt) + '" loading="lazy" decoding="async">' +
+          '</a>' +
+          '<div class="featured-showcase__item-body">' +
+            '<div class="featured-showcase__meta">' +
+              '<span>' + dataApi.escapeHtml(item.areaTag) + '</span>' +
+              '<span>' + dataApi.escapeHtml(item.listingType) + '</span>' +
+            '</div>' +
+            '<h3 class="featured-showcase__item-title"><a href="' + itemHref + '">' + dataApi.escapeHtml(item.title) + '</a></h3>' +
+            '<div class="featured-showcase__price">' + dataApi.escapeHtml(item.priceDisplay) + '</div>' +
+            '<div style="font-size:0.84rem;color:var(--color-muted-dark);">' + dataApi.escapeHtml(specsText) + '</div>' +
+            '<div class="featured-showcase__actions">' +
+              '<a href="' + itemHref + '" class="btn btn--outline-dark btn--sm">View Details</a>' +
+              '<button type="button" class="fav-btn' + (itemFav ? ' is-active' : '') + '" data-fav-id="' + dataApi.escapeHtml(item.id) + '" aria-pressed="' + (itemFav ? 'true' : 'false') + '" aria-label="Save ' + dataApi.escapeHtml(item.title) + ' to favourites">' +
+                '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    var leadSpecs = (lead.bedrooms > 0 ? lead.bedrooms + ' Bedrooms · ' : '') + lead.bathrooms + ' Baths · ' + lead.areaSqFt.toLocaleString('en-IN') + ' sq ft';
+
+    container.innerHTML =
+      '<article class="featured-showcase__lead">' +
+        '<a href="' + leadHref + '" class="featured-showcase__media" aria-label="View details for ' + dataApi.escapeHtml(lead.title) + '">' +
+          '<img src="' + dataApi.escapeHtml(lead.image) + '" alt="' + dataApi.escapeHtml(lead.imageAlt) + '" loading="lazy" decoding="async">' +
+          '<span class="featured-showcase__badge">Lead Residence · ' + dataApi.escapeHtml(lead.listingType) + '</span>' +
+        '</a>' +
+        '<div class="featured-showcase__body">' +
+          '<div class="featured-showcase__meta">' +
+            '<span>' + dataApi.escapeHtml(lead.location) + '</span>' +
+            '<span>' + dataApi.escapeHtml(leadSpecs) + '</span>' +
+          '</div>' +
+          '<h3 class="featured-showcase__title"><a href="' + leadHref + '">' + dataApi.escapeHtml(lead.title) + '</a></h3>' +
+          '<div class="featured-showcase__price">' + dataApi.escapeHtml(lead.priceDisplay) + '</div>' +
+          '<p class="featured-showcase__desc">' + dataApi.escapeHtml(lead.summary) + '</p>' +
+          '<div class="featured-showcase__actions">' +
+            '<a href="' + leadHref + '" class="btn btn--copper btn--sm">View Property Dossier</a>' +
+            '<button type="button" class="fav-btn' + (leadFav ? ' is-active' : '') + '" data-fav-id="' + dataApi.escapeHtml(lead.id) + '" aria-pressed="' + (leadFav ? 'true' : 'false') + '" aria-label="Save ' + dataApi.escapeHtml(lead.title) + ' to favourites">' +
+              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.716-4.35-9.193-8.19C.987 9.99 2.094 6.2 5.44 5.21c2.09-.62 4.356.16 5.718 1.84.316.39.566.79.842 1.15.276-.36.526-.76.842-1.15 1.362-1.68 3.628-2.46 5.718-1.84 3.346.99 4.453 4.78 2.633 7.6C18.716 16.65 12 21 12 21z"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+      '<div class="featured-showcase__stack">' + supportingHtml + '</div>';
+  }
+
+  function renderTestimonials() {
+    var grid = document.getElementById('testimonials-grid');
+    if (!grid || !Array.isArray(dataApi.testimonials)) return;
+
+    grid.innerHTML = dataApi.testimonials.map(function (t) {
+      return (
+        '<article class="testimonial-card reveal">' +
+          '<span class="testimonial-card__badge">' + dataApi.escapeHtml(t.label) + '</span>' +
+          '<p class="testimonial-card__quote">&ldquo;' + dataApi.escapeHtml(t.quote) + '&rdquo;</p>' +
+          '<div class="testimonial-card__author">' +
+            '<span class="testimonial-card__name">' + dataApi.escapeHtml(t.name) + '</span>' +
+            '<span class="testimonial-card__context">' + dataApi.escapeHtml(t.context) + '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function initNewsletterForm() {
+    var form = document.getElementById('newsletter-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var emailInput = document.getElementById('newsletter-email');
+      var emailVal = emailInput ? emailInput.value.trim() : '';
+
+      if (!emailVal || !isValidEmail(emailVal)) {
+        setFieldError('newsletter-email', 'error-newsletter-email', 'Please enter a valid email address.');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      setFieldError('newsletter-email', 'error-newsletter-email', '');
+      var successBox = document.getElementById('newsletter-success');
+      var successText = document.getElementById('newsletter-success-text');
+      if (successText) {
+        successText.textContent = 'Demo briefing preview recorded for ' + emailVal + ' (frontend only; no email is sent).';
+      }
+      if (successBox) successBox.hidden = false;
+      form.reset();
+    });
+  }
+
+  function initHeroParallax() {
+    var heroImg = document.querySelector('.hero-editorial__right img');
+    if (!heroImg) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = window.scrollY || window.pageYOffset || 0;
+        var offset = Math.min(28, Math.max(0, y * 0.06));
+        heroImg.style.setProperty('--hero-parallax', offset.toFixed(1) + 'px');
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     cacheElements();
     initNavigationAndChrome();
     applyUrlParams();
     updateSavedCounts();
     initSchematicMap();
+    renderFeaturedShowcase();
     renderAllProperties();
     renderNeighbourhoods();
     initJournal();
+    renderTestimonials();
     initMortgageCalculator();
     populateContactProperties();
     bindPropertyInteractions();
     initForms();
+    initNewsletterForm();
+    initHeroParallax();
     initScrollReveals();
+    if (typeof dataApi.bindImageFallbacks === 'function') {
+      dataApi.bindImageFallbacks(document);
+    }
   });
 })();

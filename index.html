@@ -61,6 +61,7 @@
           <li><a href="#discover" class="nav-link" data-listing-filter="Buy">Buy</a></li>
           <li><a href="#discover" class="nav-link" data-listing-filter="Rent">Rent</a></li>
           <li><a href="#neighbourhoods" class="nav-link" data-nav-section="neighbourhoods">Neighbourhoods</a></li>
+          <li><a href="#journal" class="nav-link" data-nav-section="journal">Journal</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -89,17 +90,20 @@
 
         <div class="hero-editorial__headline-wrap">
           <h1 class="hero-editorial__title">Spaces that <span>move you.</span></h1>
-          <p class="hero-editorial__sub">An architectural collection of exceptional homes and thoughtfully selected properties across Ahmedabad.</p>
+          <p class="hero-editorial__sub">Discover thoughtfully selected homes and exceptional properties across Ahmedabad.</p>
         </div>
 
         <div class="hero-editorial__cta-row">
           <a href="#discover" class="btn btn--copper">
-            <span>Enter Discovery</span>
+            <span>Explore Properties</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14m-6-6 6 6-6 6"/>
             </svg>
           </a>
-          <a href="#discover" class="hero-scroll-cue" aria-label="Scroll to property discovery">
+          <a href="#list-property" class="btn btn--outline-light">
+            <span>List Your Property</span>
+          </a>
+          <a href="#featured" class="hero-scroll-cue" aria-label="Scroll to featured properties">
             <span class="hero-scroll-cue__bar" aria-hidden="true"></span>
             <span>Scroll to Explore</span>
           </a>
@@ -113,6 +117,24 @@
           <span>Plate 01 · Contemporary Courtyard Architecture</span>
           <span>12 Fictional Demonstration Listings</span>
         </div>
+      </div>
+    </section>
+
+    <!-- 4B. Asymmetric Featured Property Showcase (1 Large + 2 Supporting) -->
+    <section class="band band--stone" id="featured" aria-label="Featured property showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Curated Highlights</span>
+            <h2 class="section-title">Featured Residences</h2>
+          </div>
+          <div class="section-head__meta">
+            <p class="section-lead">Three signature Ahmedabad residences selected for daylight orientation, material calm, and spatial proportion.</p>
+            <span class="demo-pill">Sample portfolio showcase — click any residence for its full dossier</span>
+          </div>
+        </div>
+
+        <div class="featured-showcase" id="featured-showcase"></div>
       </div>
     </section>
 
@@ -416,6 +438,62 @@
       </div>
     </section>
 
+    <!-- 12A. Why Haven Estates (Editorial 4-Pillar Grid) -->
+    <section class="band band--graphite" id="why-haven">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Our Perspective</span>
+            <h2 class="section-title">Why Haven Estates</h2>
+          </div>
+          <div class="section-head__meta">
+            <p class="section-lead">Find a place that feels like home—guided by architectural discernment, local context, and transparent workflows.</p>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="editorial-num why-card__num">01</div>
+            <h3>Curated Properties</h3>
+            <p>Every residence in our catalogue is evaluated for natural daylight, cross-ventilation, neighbourhood poise, and functional layout clarity.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="editorial-num why-card__num">02</div>
+            <h3>Local Market Knowledge</h3>
+            <p>Deep familiarity across West Ahmedabad’s distinct residential corridors—from leafy Bodakdev lanes to planned South Bopal podiums.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="editorial-num why-card__num">03</div>
+            <h3>Transparent Guidance</h3>
+            <p>Clear rupee pricing, side-by-side property comparisons, and illustrative EMI planning without hidden jargon or pressure.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="editorial-num why-card__num">04</div>
+            <h3>Thoughtful Service</h3>
+            <p>Structured buying, leasing, and owner onboarding workflows designed around calm, attentive advisory from first viewing to handover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12B. Sample Client Perspectives (Clearly Labelled Demo) -->
+    <section class="band band--soft" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Sample Client Perspectives</span>
+            <h2 class="section-title">Words From Demo Residents &amp; Owners</h2>
+          </div>
+          <div class="section-head__meta">
+            <p class="section-lead">Illustrative client stories demonstrating how buyers, relocating families, and owners experience Haven Estates.</p>
+            <span class="demo-pill">Sample Demonstration Content — Fictional Profiles</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+
     <!-- 13. Mortgage & EMI Calculator -->
     <section class="band band--stone" id="mortgage-calculator">
       <div class="container">
@@ -693,6 +771,33 @@
             <h4>Sample Hours (Placeholder)</h4>
             <p>Mon – Sat: 10:00 AM – 7:00 PM IST · Sunday by Appointment</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14B. Architectural Journal & New Listings Newsletter Demo -->
+    <section class="newsletter-band" id="newsletter" aria-label="Newsletter subscription demo">
+      <div class="container">
+        <div class="newsletter-shell reveal">
+          <div class="newsletter-shell__copy">
+            <span class="kicker">Private Dispatch · Frontend Demo</span>
+            <h2 class="newsletter-shell__title">Receive Curated Ahmedabad Briefings</h2>
+            <p>Occasional notes on new architectural listings, neighbourhood essays, and West Ahmedabad living. Validated locally as a frontend demonstration.</p>
+          </div>
+
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div class="newsletter-form__row">
+              <div class="newsletter-form__field">
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input type="email" id="newsletter-email" name="email" class="form-control newsletter-form__input" placeholder="you@example.com" required>
+                <span class="field-error" id="error-newsletter-email" role="alert"></span>
+              </div>
+              <button type="submit" class="btn btn--copper">Subscribe Demo</button>
+            </div>
+            <div class="form-success" id="newsletter-success" hidden role="status" aria-live="polite">
+              <strong>Newsletter Demo Confirmed:</strong> <span id="newsletter-success-text"></span>
+            </div>
+          </form>
         </div>
       </div>
     </section>

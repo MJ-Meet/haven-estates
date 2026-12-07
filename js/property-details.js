@@ -719,6 +719,9 @@
     if (window.HavenCompare && typeof window.HavenCompare.refresh === 'function') {
       window.HavenCompare.refresh();
     }
+    if (typeof dataApi.bindImageFallbacks === 'function') {
+      dataApi.bindImageFallbacks(document);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

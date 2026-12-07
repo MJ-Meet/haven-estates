@@ -32,42 +32,42 @@
       tagline: 'Leafy Bungalows & Lifestyle Boulevards',
       description: 'Known in west Ahmedabad for quiet tree-lined lanes, private villas, and easy access to cafés and cultural spaces along Sindhu Bhavan Road.',
       highlights: ['Courtyard Villas', 'Dining & Cafés', 'Quiet Lanes'],
-      image: 'assets/images/prop-01.jpg'
+      image: 'assets/images/area-01.jpg'
     },
     {
       name: 'Satellite',
       tagline: 'Established Central Residential Charm',
       description: 'An established residential heartland blending calm apartment communities, shaded neighbourhood parks, and everyday urban convenience.',
       highlights: ['Family Residences', 'Community Parks', 'Central Access'],
-      image: 'assets/images/prop-03.jpg'
+      image: 'assets/images/area-02.jpg'
     },
     {
       name: 'Thaltej',
       tagline: 'Elevated Living & Contemporary Estates',
       description: 'Favoured for modern high-rise penthouses and architectural independent homes offering serene west-side connectivity.',
       highlights: ['Sky Penthouses', 'Modern Bungalows', 'SG Corridor'],
-      image: 'assets/images/prop-02.jpg'
+      image: 'assets/images/area-03.jpg'
     },
     {
       name: 'Prahlad Nagar',
       tagline: 'Corporate Suites & Urban Workspaces',
       description: 'Ahmedabad’s prominent business corridor pairing Grade-A commercial floorplates with walkable dining and landscaped gardens.',
       highlights: ['Grade-A Offices', 'Corporate Road', 'Executive Suites'],
-      image: 'assets/images/prop-05.jpg'
+      image: 'assets/images/area-04.jpg'
     },
     {
       name: 'South Bopal',
       tagline: 'Planned Communities & Open Podiums',
       description: 'A thoughtfully organized residential zone popular with families seeking contemporary apartment layouts and vehicle-free community courts.',
       highlights: ['Podium Living', 'Planned Avenues', 'Family Friendly'],
-      image: 'assets/images/prop-07.jpg'
+      image: 'assets/images/area-05.jpg'
     },
     {
       name: 'Shela',
       tagline: 'Calm Green Groves & Emerging Enclaves',
       description: 'A peaceful western pocket prized for low-density green campuses, lakeside promenades, and relaxed modern apartment living.',
       highlights: ['Green Courtyards', 'Calm Enclaves', 'Modern Rentals'],
-      image: 'assets/images/prop-08.jpg'
+      image: 'assets/images/area-06.jpg'
     }
   ];
 
@@ -96,8 +96,8 @@
       category: 'Daylight & Orientation',
       title: 'The Art of Natural Light',
       readTime: 'Sample Essay · 3 min read',
-      image: 'assets/images/about-editorial-interior.jpg',
-      imageAlt: 'Sunlit double-height modern interior with limestone walls and soft morning light',
+      image: 'assets/images/journal-01.jpg',
+      imageAlt: 'Sunlit architectural living room with travertine walls and soft morning daylight',
       excerpt: 'How deep overhangs, travertine surfaces, and north-facing courtyards shape calm domestic light in warm western Indian climates.',
       paragraphs: [
         'In Ahmedabad, light is never passive. Across long summers and crisp winter mornings, the orientation of a residence determines whether rooms feel restorative or overheated.',
@@ -111,8 +111,8 @@
       category: 'Spatial Proportion',
       title: 'Living With Space',
       readTime: 'Sample Essay · 4 min read',
-      image: 'assets/images/gal-06.jpg',
-      imageAlt: 'Double-height architectural dining gallery with honed stone table',
+      image: 'assets/images/journal-02.jpg',
+      imageAlt: 'Minimalist sunlit interior room with balanced architectural proportions',
       excerpt: 'Why measured circulation, double-height thresholds, and quiet courtyard buffers matter more than raw square footage alone.',
       paragraphs: [
         'Generous living is defined less by excess floor area than by how rooms transition from public gathering zones into private, quiet retreats.',
@@ -124,16 +124,43 @@
       id: 'j-03',
       index: '03',
       category: 'Contemporary Materiality',
-      title: 'The New Language of Urban Homes',
+      title: 'A New Language of Urban Homes',
       readTime: 'Sample Essay · 3 min read',
-      image: 'assets/images/prop-02.jpg',
-      imageAlt: 'Modern penthouse sky terrace overlooking sunset city skyline',
+      image: 'assets/images/journal-03.jpg',
+      imageAlt: 'Warm contemporary residence interior in natural timber and stone finishes',
       excerpt: 'From planted high-rise balconies to acoustic timber ceilings, West Ahmedabad residences are evolving toward tactile restraint.',
       paragraphs: [
         'Across Thaltej, Bodakdev, and Satellite, contemporary residential design increasingly favours honest materials—honed limestone, brushed bronze, lime plaster, and seasoned teak.',
         'Instead of ornamental excess, clarity of line and connection to sky decks or pocket gardens allow architecture to age gracefully over decades.',
-        'Note: Fictional editorial perspective created for the Haven Estates 2.0 showcase.'
+        'Note: Fictional editorial perspective created for the Haven Estates portfolio demonstration.'
       ]
+    }
+  ];
+
+  /**
+   * 3 clearly-labelled fictional sample client perspectives for portfolio demonstration.
+   */
+  var TESTIMONIALS = [
+    {
+      id: 't-01',
+      label: 'Sample Client Story · Demo',
+      quote: 'Every home shortlisted for us matched our brief on daylight, quiet streets, and layout proportion—saving weeks of unfocused viewings.',
+      name: 'Rohan & Meera Shah',
+      context: 'Fictional Buyer Profile · Bodakdev Bungalow Search'
+    },
+    {
+      id: 't-02',
+      label: 'Sample Relocation Story · Demo',
+      quote: 'Moving to Ahmedabad from Bengaluru, having transparent neighbourhood context and clear rental comparisons made our transition effortless.',
+      name: 'Ananya Deshmukh',
+      context: 'Fictional Tenant Profile · Thaltej Residence'
+    },
+    {
+      id: 't-03',
+      label: 'Sample Advisory Story · Demo',
+      quote: 'Their calm architectural presentation framed our property’s courtyard and natural light thoughtfully for discerning local buyers.',
+      name: 'Vikramaditya Patel',
+      context: 'Fictional Seller Profile · Satellite Villa Listing'
     }
   ];
 
@@ -1240,12 +1267,42 @@
     );
   }
 
+  var FALLBACK_SVG_URI =
+    'data:image/svg+xml;charset=UTF-8,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">' +
+      '<rect width="1200" height="800" fill="#E8E5DD"/>' +
+      '<rect x="72" y="72" width="1056" height="656" fill="none" stroke="#C18A58" stroke-width="2"/>' +
+      '<text x="600" y="388" text-anchor="middle" font-family="sans-serif" font-size="28" letter-spacing="6" fill="#252D33">HAVEN ESTATES</text>' +
+      '<text x="600" y="428" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="3" fill="#858B8D">ARCHITECTURAL IMAGE UNAVAILABLE</text>' +
+      '</svg>'
+    );
+
+  function bindImageFallbacks(root) {
+    var scope = root || document;
+    var images = scope.querySelectorAll('img');
+    images.forEach(function (img) {
+      if (img.dataset.fallbackBound === 'true') return;
+      img.dataset.fallbackBound = 'true';
+      img.addEventListener('error', function () {
+        if (img.dataset.fallbackApplied === 'true') return;
+        img.dataset.fallbackApplied = 'true';
+        img.src = FALLBACK_SVG_URI;
+      });
+      if (img.complete && img.naturalWidth === 0 && img.dataset.fallbackApplied !== 'true') {
+        img.dataset.fallbackApplied = 'true';
+        img.src = FALLBACK_SVG_URI;
+      }
+    });
+  }
+
   global.HAVEN_PROPERTIES = HAVEN_PROPERTIES;
   global.HavenData = {
     properties: HAVEN_PROPERTIES,
     neighbourhoods: NEIGHBOURHOODS,
     mapNodes: MAP_NODES,
     journalStories: JOURNAL_STORIES,
+    testimonials: TESTIMONIALS,
     DEMO_WHATSAPP_NUMBER: DEMO_WHATSAPP_NUMBER,
     SITE_BASE_URL: SITE_BASE_URL,
     MAX_COMPARE: MAX_COMPARE,
@@ -1264,6 +1321,7 @@
     clearCompare: clearCompare,
     renderPropertyCard: renderPropertyCard,
     renderFloorPlanSvg: renderFloorPlanSvg,
+    bindImageFallbacks: bindImageFallbacks,
     escapeHtml: escapeHtml
   };
 })(window);
